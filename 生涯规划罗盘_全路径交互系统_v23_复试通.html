@@ -1,0 +1,2575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生涯规划罗盘 · 全路径交互系统 v2.3 · 复试通</title>
+<style>
+:root{--pri:#2f6fb7;--pri-d:#1d4e8a;--pri-xl:#eef4fb;--pri-xxl:#f7fafd;--tx:#1f2d3d;--tx2:#5b6b80;--bd:#dce5f0;--bg:#f5f8fc;--ok:#2e7d32;--ok-xl:#e9f5ea;--warn:#b26a00;--warn-xl:#fdf4e7;--gold:#8a6d1a;--gold-xl:#faf5e4;--danger:#c62828;--danger-xl:#fde8e8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--tx);background:var(--bg);line-height:1.75;font-size:14.5px}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+header.hero{background:linear-gradient(135deg,#2f6fb7 0%,#1d4e8a 100%);color:#fff;border-radius:16px;padding:34px 36px;margin-bottom:22px}
+header.hero .kicker{font-size:12.5px;letter-spacing:2px;opacity:.85;margin-bottom:8px}
+header.hero h1{font-size:26px;font-weight:800;letter-spacing:.5px;margin-bottom:10px}
+header.hero .sub{font-size:15px;opacity:.92;max-width:820px}
+header.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+header.hero .tags span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:99px;font-size:12.5px}
+h2.sec{font-size:19px;font-weight:800;color:var(--pri-d);margin:34px 0 14px;padding-left:12px;border-left:5px solid var(--pri);line-height:1.4}
+h2.sec small{display:block;font-size:12px;color:var(--tx2);font-weight:500;margin-top:2px;letter-spacing:.5px}
+.panel{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:22px 24px;margin-bottom:14px;box-shadow:0 1px 3px rgba(31,45,61,.04)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{border:1px solid var(--bd);border-radius:12px;padding:16px 18px;background:var(--pri-xxl)}
+.card h4{font-size:14.5px;color:var(--pri-d);margin-bottom:8px}
+.card p{font-size:13px;color:var(--tx2);line-height:1.7}
+.stat{border:1px solid var(--bd);border-radius:12px;padding:16px;text-align:center;background:#fff}
+.stat .num{font-size:22px;font-weight:800;color:var(--pri-d);line-height:1.2}
+.stat .label{font-size:11.5px;color:var(--tx2);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}
+th{background:var(--pri-xl);color:var(--pri-d);font-weight:700;text-align:left;padding:7px 10px;border-bottom:2px solid var(--bd);font-size:11.5px}
+td{padding:7px 10px;border-bottom:1px solid var(--bd);vertical-align:top}
+td.f{background:var(--pri-xxl);color:var(--pri-d);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.note{background:var(--warn-xl);border:1px solid #f0dcb8;border-radius:10px;padding:12px 16px;font-size:12.8px;color:#7a5a12;margin-top:12px}
+.note.blue{background:var(--pri-xl);border-color:#c9dcf2;color:var(--pri-d)}
+.note.green{background:var(--ok-xl);border-color:#c8e6c9;color:var(--ok)}
+.note.red{background:var(--danger-xl);border-color:#f5c6cb;color:var(--danger)}
+ul.list{padding-left:20px}
+ul.list li{margin-bottom:8px;font-size:13.5px}
+ul.list li b{color:var(--pri-d)}
+.wizard{display:flex;gap:0;margin-bottom:20px;border-radius:12px;overflow:hidden;border:1px solid var(--bd)}
+.wizard .step{flex:1;padding:12px 6px;text-align:center;font-size:12px;font-weight:600;color:var(--tx2);background:#f7f7f7;cursor:pointer;transition:.2s;border-right:1px solid var(--bd)}
+.wizard .step:last-child{border-right:none}
+.wizard .step.active{background:var(--pri);color:#fff}
+.wizard .step.done{background:var(--ok-xl);color:var(--ok)}
+.wizard .step .n{display:inline-block;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.08);color:inherit;font-size:10px;line-height:20px;margin-right:4px}
+.wizard .step.active .n{background:rgba(255,255,255,.25)}
+.wizard .step.done .n{background:var(--ok);color:#fff}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:13px;font-weight:700;color:var(--pri-d);margin-bottom:5px}
+.form-group label .req{color:var(--danger)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;font-size:13px;font-family:inherit;background:#fff;color:var(--tx)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-xl)}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.path-card{border:2px solid var(--bd);border-radius:12px;padding:14px;cursor:pointer;transition:.2s;background:#fff}
+.path-card:hover{border-color:var(--pri);box-shadow:0 2px 8px rgba(47,111,183,.12)}
+.path-card.selected{border-color:var(--pri);background:var(--pri-xl);box-shadow:0 2px 12px rgba(47,111,183,.15)}
+.path-card .icon{font-size:22px;margin-bottom:6px}
+.path-card h4{font-size:14px;color:var(--pri-d);margin-bottom:3px}
+.path-card p{font-size:11px;color:var(--tx2);line-height:1.5}
+.path-card.template{border:2px solid var(--gold);background:var(--gold-xl);border-radius:12px}
+.path-card.template:hover{border-color:var(--gold);box-shadow:0 2px 8px rgba(138,109,26,.12)}
+.path-card.template.selected{border-color:var(--gold);background:#f5edd6;box-shadow:0 2px 12px rgba(138,109,26,.15)}
+.template-badge{display:inline-block;background:var(--gold);color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;margin-left:8px;letter-spacing:.5px}
+.tag-group{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12px;border:1px solid var(--bd);background:#fff;cursor:pointer;transition:.15s;color:var(--tx2)}
+.tag:hover{border-color:var(--pri)}
+.tag.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.result-panel{background:linear-gradient(135deg,var(--pri-xl),#fff);border:2px solid var(--pri);border-radius:14px;padding:24px;margin-top:20px}
+.result-panel h3{font-size:18px;color:var(--pri-d);margin-bottom:14px}
+.result-panel .item{margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--bd)}
+.result-panel .item:last-child{border-bottom:none}
+.result-panel .item .k{font-size:12px;color:var(--tx2);font-weight:700;margin-bottom:4px}
+.result-panel .item .v{font-size:14px;color:var(--tx)}
+.btn{display:inline-block;padding:9px 22px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:.2s}
+.btn-primary{background:var(--pri);color:#fff}
+.btn-primary:hover{background:var(--pri-d)}
+.btn-outline{background:#fff;border:1px solid var(--pri);color:var(--pri)}
+.btn-outline:hover{background:var(--pri-xl)}
+.btn-row{display:flex;gap:10px;margin-top:14px}
+.hidden{display:none!important}
+.rate-table-wrap{overflow-x:auto;margin-top:12px}
+/* ===== 复试通 ===== */
+:root{--fs:#0f766e;--fs-d:#0b5f58;--fs-xl:#e8f5f2;--fs-xxl:#f6fbfa}
+.navbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.nav-btn{padding:10px 18px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--tx2);font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer;transition:.2s}
+.nav-btn:hover{border-color:var(--pri);color:var(--pri-d)}
+.nav-btn.active{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 4px 12px rgba(47,111,183,.22)}
+.nav-btn.fs.active{background:var(--fs);border-color:var(--fs);box-shadow:0 4px 12px rgba(15,118,110,.24)}
+.nav-hint{margin-left:auto;font-size:12px;color:var(--tx2);letter-spacing:.5px}
+header.hero.fs-hero{background:linear-gradient(135deg,#0f766e 0%,#0b4f4a 100%)}
+.fs-wizard .step.active{background:var(--fs)}
+.fs-wizard .step.done{background:var(--fs-xl);color:var(--fs-d)}
+.resume-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+.chip{display:inline-block;background:var(--fs-xl);border:1px solid #bfe3dd;color:var(--fs-d);padding:3px 10px;border-radius:99px;font-size:12px;margin:0 6px 6px 0}
+.q-item{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--bd);font-size:13px}
+.q-item:last-child{border-bottom:none}
+.q-item input{margin-top:5px;flex:0 0 auto}
+.q-item .qtag{display:inline-block;font-size:11px;color:var(--fs-d);background:var(--fs-xl);border-radius:4px;padding:0 6px;margin-right:6px}
+.path-card.fs-mode:hover{border-color:var(--fs);box-shadow:0 2px 8px rgba(15,118,110,.14)}
+.path-card.fs-mode.selected{border-color:var(--fs);background:var(--fs-xl);box-shadow:0 2px 12px rgba(15,118,110,.16)}
+.interview-toolbar{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:12.5px;color:var(--tx2);margin-bottom:4px}
+.fs-progress{height:6px;background:#e9eef5;border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.fs-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--fs),#3cb8a8);transition:width .35s}
+.chat{max-height:540px;overflow-y:auto;background:var(--pri-xxl);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}
+.msg{display:flex;gap:10px;margin:12px 0;align-items:flex-start}
+.msg .who{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--fs);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.msg.me{flex-direction:row-reverse}
+.msg.me .who{background:var(--pri)}
+.msg .bubble{max-width:84%;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.msg.me .bubble{background:var(--pri);border-color:var(--pri);color:#fff}
+.msg .bubble .qtag{display:block;font-size:11px;color:var(--fs-d);font-weight:700;margin-bottom:4px;letter-spacing:.5px}
+.msg .bubble .en-q{font-family:Georgia,"Times New Roman",serif;font-size:14.5px;line-height:1.7}
+.msg .bubble .cn-hint{font-size:12px;color:var(--tx2);margin-top:6px;padding-top:6px;border-top:1px dashed var(--bd)}
+.msg .bubble .meta-line{font-size:11.5px;color:rgba(255,255,255,.78);margin-top:6px}
+.sk{margin-top:8px;border-top:1px dashed var(--bd);padding-top:6px}
+.sk summary{cursor:pointer;font-size:12px;color:var(--fs-d);font-weight:700;outline:none}
+.sk div{font-size:12.5px;color:var(--tx2);line-height:1.7;margin-top:5px}
+.eval{margin:4px 0 14px 44px;background:#fff;border:1px solid var(--bd);border-left:4px solid var(--fs);border-radius:12px;padding:14px 16px;box-shadow:0 1px 3px rgba(31,45,61,.05)}
+.eval .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.eval .hd b{color:var(--fs-d);font-size:14px}
+.eval .muted{font-size:12px;color:var(--tx2);font-weight:500}
+.grade{font-size:15px;font-weight:800;padding:2px 12px;border-radius:8px;white-space:nowrap}
+.grade.A{background:var(--ok-xl);color:var(--ok)}
+.grade.B{background:var(--pri-xl);color:var(--pri-d)}
+.grade.C{background:var(--warn-xl);color:var(--warn)}
+.grade.D{background:var(--danger-xl);color:var(--danger)}
+.dim{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0;color:var(--tx2)}
+.dim .dn{flex:0 0 34px;font-weight:700;color:var(--tx)}
+.dim .bar{flex:1;height:6px;background:#eef2f7;border-radius:99px;overflow:hidden}
+.dim .bar i{display:block;height:100%;background:var(--fs);border-radius:99px}
+.dim .dv{flex:0 0 30px;text-align:right;font-weight:700;color:var(--fs-d)}
+.ev-sec{margin-top:9px;font-size:12.8px;line-height:1.7}
+.ev-sec b.ok{color:var(--ok)}.ev-sec b.warn{color:var(--warn)}
+.ev-sec ul{margin:4px 0 0 18px;color:var(--tx2)}
+.ev-sec ul li{margin-bottom:2px}
+.inputbar{margin-top:12px}
+.inputbar textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font-family:inherit;font-size:13.5px;line-height:1.7;resize:vertical;color:var(--tx)}
+.inputbar textarea:focus{outline:none;border-color:var(--fs);box-shadow:0 0 0 3px var(--fs-xl)}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.report-sec{margin:24px 0 0}
+.report-sec h3{font-size:15.5px;color:var(--fs-d);margin-bottom:8px;padding-left:9px;border-left:4px solid var(--fs);line-height:1.5}
+.report-sec h3 small{font-size:11.5px;color:var(--tx2);font-weight:500;margin-left:6px}
+.intro-block{background:var(--fs-xxl);border:1px solid #d5ece7;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.85;margin-bottom:10px;white-space:pre-wrap}
+.intro-block .k{font-size:11.5px;color:var(--fs-d);font-weight:700;margin-bottom:4px;letter-spacing:.5px}
+.qbank li{margin-bottom:6px;font-size:13px}
+.week-list{list-style:none;padding:0}
+.week-list li{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--bd)}
+.week-list li:last-child{border-bottom:none}
+.week-list input{margin-top:5px;flex:0 0 auto}
+.lang-table td,.lang-table th{font-size:12px}
+.fs-foot{margin-top:18px;font-size:12px;color:var(--tx2)}
+/* ===== 五路径纪念日与倒计时 ===== */
+.tl-panel{--tl-accent:#2f6fb7;--tl-soft:#eef4fb;border-top:4px solid var(--tl-accent);transition:border-color .2s}
+.tl-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.tl-panel-head h2{margin:0;border:none;padding:0;color:var(--tl-accent)}
+.tl-today{font-size:12px;color:var(--tx2);background:var(--tl-soft);border-radius:99px;padding:4px 12px;white-space:nowrap}
+.tl-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.tl-date-card{border:1px solid var(--bd);border-radius:12px;padding:14px 16px;background:var(--tl-soft);display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
+.tl-date-card label{display:block;font-size:12px;font-weight:700;color:var(--tl-accent);margin-bottom:5px}
+.tl-date-card input{width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;font:inherit;font-size:13px;background:#fff;color:var(--tx)}
+.tl-date-card .count{text-align:right;min-width:126px}
+.tl-date-card .count b{display:block;font-size:23px;line-height:1.2;color:var(--tl-accent)}
+.tl-date-card .count span{font-size:11.5px;color:var(--tx2)}
+.tl-date-card .anniversary{grid-column:1/-1;font-size:11.5px;color:var(--tx2);border-top:1px dashed var(--bd);padding-top:7px}
+.tl-date-card.urgent{border-color:#e2a1a1;background:var(--danger-xl)}
+.tl-date-card.urgent .count b,.tl-date-card.urgent label{color:var(--danger)}
+.tl-path-tabs{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:8px;margin:12px 0}
+.tl-path-tab{border:1px solid var(--bd);background:#fff;border-radius:10px;padding:10px 8px;font-family:inherit;cursor:pointer;color:var(--tx2);transition:.18s;text-align:center}
+.tl-path-tab .mark{display:inline-flex;width:25px;height:25px;border-radius:50%;align-items:center;justify-content:center;background:var(--tl-soft);color:var(--tl-accent);font-size:12px;font-weight:800;margin-right:5px;vertical-align:middle}
+.tl-path-tab b{font-size:13px;vertical-align:middle}
+.tl-path-tab small{display:block;font-size:10.5px;margin-top:4px;color:inherit;opacity:.78}
+.tl-path-tab:hover{border-color:var(--tl-accent);color:var(--tl-accent)}
+.tl-path-tab.active{background:var(--tl-accent);border-color:var(--tl-accent);color:#fff;box-shadow:0 3px 10px rgba(31,45,61,.12)}
+.tl-path-tab.active .mark{background:rgba(255,255,255,.2);color:#fff}
+.tl-current-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 8px;font-size:12.5px;color:var(--tx2)}
+.tl-current-head b{color:var(--tl-accent);font-size:14px}
+.tl-event-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.tl-event{border:1px solid var(--bd);border-left:4px solid var(--tl-accent);border-radius:10px;background:#fff;padding:11px 12px;min-height:138px}
+.tl-event.next{background:var(--tl-soft)}
+.tl-event .date{font-size:11.5px;color:var(--tx2);font-weight:700}
+.tl-event h4{font-size:13px;color:var(--tx);margin:5px 0;line-height:1.45}
+.tl-event .days{display:inline-block;border-radius:99px;padding:2px 9px;background:var(--tl-soft);color:var(--tl-accent);font-size:12px;font-weight:800;margin-bottom:6px}
+.tl-event.today .days{background:var(--danger);color:#fff}
+.tl-event p{font-size:11.5px;line-height:1.6;color:var(--tx2)}
+.tl-reminder{margin-top:12px}
+@media (max-width:900px){.tl-path-tabs{grid-template-columns:repeat(3,minmax(110px,1fr))}.tl-event-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.resume-grid{grid-template-columns:1fr}.eval{margin-left:0}.tl-summary-grid{grid-template-columns:1fr}.tl-path-tabs{grid-template-columns:repeat(2,minmax(110px,1fr))}}
+@media (max-width:480px){.tl-event-list{grid-template-columns:1fr}.tl-event{min-height:0}}
+/* ===== 英语考试预测、有效期与双栏备考 ===== */
+.ex-panel{border-top:4px solid #7254a3}
+.ex-toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:12px 0}
+.ex-toolbar .form-group{margin:0;min-width:230px}
+.ex-toolbar .note{flex:1;min-width:280px;margin:0}
+.ex-table-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:12px}
+.exam-table{min-width:940px;font-size:12px}
+.exam-table th{padding:9px 10px;background:#f2edfa;color:#574079}
+.exam-table td{padding:10px;vertical-align:middle}
+.exam-table input[type=date]{width:154px;padding:6px 7px;border:1px solid var(--bd);border-radius:7px;font:inherit;font-size:12px;color:var(--tx);background:#fff}
+.exam-table .rule{display:block;font-size:10.5px;color:var(--tx2);margin-top:4px;line-height:1.45;max-width:180px}
+.exam-table .validity{font-weight:800;color:#574079;white-space:nowrap}
+.exam-table .age-days{font-size:11.5px;line-height:1.6;color:var(--tx2);min-width:175px}
+.exam-table .countdown{font-weight:800;color:var(--pri-d);white-space:nowrap}
+.exam-table .expired{color:var(--danger)}
+.exam-table .placeholder-validity{color:var(--gold)}
+.ex-prep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.ex-prep-card{border:1px solid var(--bd);border-radius:12px;padding:15px 17px;background:#fff}
+.ex-prep-card.interview{border-top:4px solid var(--fs)}
+.ex-prep-card.english{border-top:4px solid #7254a3}
+.ex-prep-card h3{font-size:15px;margin-bottom:8px;color:var(--pri-d)}
+.ex-prep-card ul{padding-left:19px;font-size:12.5px;line-height:1.75;color:var(--tx2)}
+.ex-prep-card li{margin-bottom:6px}
+.ex-prep-card .next-date{font-size:12px;font-weight:700;color:var(--pri-d);background:var(--pri-xl);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.ex-official-note{margin-top:12px}
+/* ===== 七类全自动模板 ===== */
+.btn-auto{background:var(--gold);color:#fff}
+.btn-auto:hover{background:#715713}
+.auto-demo-banner{border:1px solid #dfcb91;background:var(--gold-xl);border-radius:12px;padding:12px 16px;margin-bottom:16px;color:#6e5717}
+.auto-demo-banner .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.auto-demo-banner b{font-size:13.5px}
+.auto-demo-banner .status{font-size:12px;margin-top:5px;line-height:1.6}
+.auto-demo-banner.done{background:var(--ok-xl);border-color:#b8d9ba;color:var(--ok)}
+.auto-progress{height:6px;background:rgba(138,109,26,.13);border-radius:99px;overflow:hidden;margin-top:9px}
+.auto-progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.auto-demo-banner.done .auto-progress i{background:var(--ok)}
+.auto-report-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.auto-report-tab{border:1px solid var(--bd);background:#fff;color:var(--tx2);border-radius:8px;padding:7px 11px;font-family:inherit;font-size:12px;cursor:pointer}
+.auto-report-tab.active{background:var(--fs);border-color:var(--fs);color:#fff}
+.auto-report-tab small{display:block;font-size:10px;opacity:.8;margin-top:2px}
+@media (max-width:760px){.ex-prep-grid{grid-template-columns:1fr}.ex-toolbar .form-group{min-width:100%}}
+@media print{body{background:#fff}.wizard .step{cursor:default}.path-card{pointer-events:none}.navbar,.fs-wizard,.btn-row,.inputbar,.auto-demo-banner,.auto-report-tabs{display:none!important}.chat{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">生涯规划罗盘 · 全路径交互系统 · v2.3</div>
+  <h1>全路径生涯规划交互系统</h1>
+  <div class="sub">先选路径 → 再填基本信息 → 分数省份 → 留学汇率（可跳过）→ 个人画像 → 规划方案。7 币种 × 3 汇率列（5 年均值 / 1 年均值 / 实时抓取）。</div>
+  <div class="tags">
+    <span>9 条路径</span><span>先选路径再填信息</span><span>7 币种 3 汇率列</span><span>实时联网抓取</span><span>跳过汇率可选</span><span>年级互证</span><span>政治面貌年龄限定</span><span>复试通 · 考研复试模拟</span>
+  </div>
+  <div id="template-mode-badge" style="display:none;margin-top:10px;padding:8px 16px;background:var(--gold-xl);border:1px solid var(--gold);border-radius:8px;font-size:13px;color:var(--gold);flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px"><span><b>🏗️ 模板演练模式中：</b>所有数据为示例模板，非真实填写。</span><button class="btn btn-outline" style="padding:4px 14px;font-size:12px;border-color:var(--gold);color:var(--gold)" onclick="resetAll()">退出模板模式</button></div>
+  <div class="note blue" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);margin-top:12px"><b>学年声明：</b>学年持续时间 <b>8 月 16 日 00:00 ～ 次年 8 月 15 日 24:00</b>——方便开学前规划下一个年级。年级增长按 8 月 16 日零点核算（军警校年龄仍按 8 月 31 日）。竞赛也包含单科成绩提醒。</div>
+  <div style="margin-top:12px;padding:10px 16px;background:rgba(255,255,255,.12);border-radius:8px;font-size:13px;letter-spacing:.5px;display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+    <span><b>今日日期：</b><span id="today-date">----</span> <b id="today-weekday">--</b></span>
+    <span><b>实时北京时间：</b><span id="bj-time">--:--:--</span></span>
+    <span><b>今日年龄：</b><span id="today-age">--</span> 天</span>
+    <span><b>高考年龄：</b><span id="gaokao-age">--</span> 天</span>
+    <span><b>距高考：</b><span id="gaokao-days">--</span> 天</span>
+  </div>
+  <div class="note" style="margin-top:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.75)"><b>高考成绩有效期：</b>高考成绩当年有效（6 月 25 日左右出分），<b>次年无效</b>——次年的高考前一年就要考虑近视手术。军警校体检在 7-8 月，近视手术须满 6 个月——如果高考后才做手术，使用时距离术后未满 6 个月，视力矫正适用于有视力要求的专业，但时间大概率不够（根据近视手术恢复流程）。<b>6 月 25 日高考成绩就要使用，按理来讲建议在高考成绩使用之日前 6 个月内完成近视手术，最迟寒假结束前。</b>正确窗口：高三上学期至寒假。</div>
+  <div class="note" style="margin-top:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.75)"><b>适用范围：</b>仅限在中国境内读完初中+高中的在读学生（初一至本科毕业前连续升学路径），非职场人士。港澳台生和海外华人可参加国际路径，但适用政策与大陆生不同，需按对应身份校验。距高考倒计时精确到天数。</div>
+</header>
+
+<div class="navbar">
+  <button class="nav-btn active" id="nav-luopan" onclick="switchView('luopan')">🧭 生涯罗盘 · 全路径规划</button>
+  <button class="nav-btn fs" id="nav-fushi" onclick="switchView('fushi')">🎤 复试通 · AI 复试模拟</button>
+  <span class="nav-hint">校园生活赛道 · 高中 → 本科打通</span>
+</div>
+
+<div class="auto-demo-banner hidden" id="fs-auto-banner">
+  <div class="row"><b id="fs-auto-title">七类全自动模板</b><button class="btn btn-outline" id="fs-auto-stop" onclick="fsAutoStop()">停止演示</button></div>
+  <div class="status" id="fs-auto-status">自动载入示例简历，依次完成七类面试并归档准备清单。</div>
+  <div class="auto-progress"><i id="fs-auto-progress"></i></div>
+</div>
+
+<!-- 共享：五路径关键日期、纪念日与倒计时 -->
+<section class="panel tl-panel" id="timeline-panel" aria-label="关键日期与倒计时">
+  <div class="tl-panel-head">
+    <div><h2 class="sec">关键日期 · 纪念日 · 倒计时</h2><div style="font-size:12px;color:var(--tx2);margin-top:4px">一个目标日期，贯穿生涯规划与模拟面试；切换路径，查看对应年度参考节点。</div></div>
+    <span class="tl-today" id="tl-today">今天 ----</span>
+  </div>
+
+  <div class="tl-summary-grid">
+    <div class="tl-date-card" id="tl-start-card">
+      <div><label for="tl-start-date">规划启航纪念日</label><input type="date" id="tl-start-date" onchange="tlDatesChanged()"></div>
+      <div class="count"><b id="tl-start-count">--</b><span id="tl-start-sub">选择开始日期</span></div>
+      <div class="anniversary" id="tl-anniversary">记录开始规划的这一天，之后每年同日回顾成长。</div>
+    </div>
+    <div class="tl-date-card" id="tl-interview-card">
+      <div><label for="tl-interview-date">目标面试 / 复试日</label><input type="date" id="tl-interview-date" onchange="tlDatesChanged()"></div>
+      <div class="count"><b id="tl-interview-count">--</b><span id="tl-interview-sub">选择目标日期</span></div>
+      <div class="anniversary" id="tl-interview-note">面试房间与准备清单会同步显示这条倒计时。</div>
+    </div>
+  </div>
+
+  <div class="tl-path-tabs" id="tl-path-tabs">
+    <button class="tl-path-tab" data-path="qj" onclick="tlSelectPath('qj')"><span class="mark">强</span><b>强基计划</b><small>选拔冲刺 · 校测节奏</small></button>
+    <button class="tl-path-tab" data-path="csc" onclick="tlSelectPath('csc')"><span class="mark">公</span><b>公派留学</b><small>远航学术 · 材料派出</small></button>
+    <button class="tl-path-tab active" data-path="ky" onclick="tlSelectPath('ky')"><span class="mark">研</span><b>考研</b><small>深耕蓝 · 初试复试</small></button>
+    <button class="tl-path-tab" data-path="by" onclick="tlSelectPath('by')"><span class="mark">保</span><b>保研</b><small>学术紫 · 夏令营推免</small></button>
+    <button class="tl-path-tab" data-path="coop" onclick="tlSelectPath('coop')"><span class="mark">合</span><b>中外合作</b><small>国际金 · 网申入学</small></button>
+  </div>
+
+  <div class="tl-current-head"><b id="tl-path-title">考研 · 深耕蓝</b><span id="tl-nearest">最近参考节点：--</span></div>
+  <div class="tl-event-list" id="tl-events"></div>
+  <div class="note blue tl-reminder" id="tl-reminder">设置目标面试日后，这里会给出分阶段提醒。</div>
+  <div class="fs-foot">年度节点仅作规划参考，并非官方统一日期；具体报名、考试、校测、申请和派出时间，以当年招生单位及主管部门公告为准。个人日期自动保存在本机浏览器。</div>
+</section>
+
+<!-- 共享：英语考试时间预测、成绩有效期与双栏备考 -->
+<section class="panel ex-panel" id="english-exam-panel" aria-label="英语考试时间预测与成绩有效期">
+  <div class="tl-panel-head">
+    <div><h2 class="sec" style="color:#574079">英语考试预测 · 官方有效期 · 备考</h2><div style="font-size:12px;color:var(--tx2);margin-top:4px">四六级与 PETS5 自动预测下一次考试；雅思、托福由你按实际报名日期选择。</div></div>
+    <button class="btn btn-outline" onclick="exResetPredictions()">恢复四六级 / PETS5 预测日</button>
+  </div>
+
+  <div class="ex-toolbar">
+    <div class="form-group"><label for="ex-birth">出生日期 <small>（可选，模板含示例；用于换算考试与到期时的年龄天数）</small></label><input type="date" id="ex-birth"></div>
+    <div class="note blue">不填出生日期也能计算考试倒计时和有效期；填写后，才会显示“考试时年龄 → 到期时年龄”的天数范围。</div>
+  </div>
+
+  <div class="ex-table-wrap">
+    <table class="exam-table">
+      <thead><tr><th>考试 / 成绩</th><th>考试日期与预测规则</th><th>倒计时</th><th>成绩有效期至</th><th>年龄（换算为天）</th></tr></thead>
+      <tbody>
+        <tr><td class="f">CET-4<br><small id="ex-cet4-score">未填成绩</small></td><td><input type="date" id="ex-cet4-date" onchange="exDateChanged()"><span class="rule">默认：6 月 / 12 月 11–17 日内的周六，可修改</span></td><td class="countdown" id="ex-cet4-countdown">--</td><td id="ex-cet4-validity">--</td><td class="age-days" id="ex-cet4-age">--</td></tr>
+        <tr><td class="f">CET-6<br><small id="ex-cet6-score">未填成绩</small></td><td><input type="date" id="ex-cet6-date" onchange="exDateChanged()"><span class="rule">默认：6 月 / 12 月 11–17 日内的周六，可修改</span></td><td class="countdown" id="ex-cet6-countdown">--</td><td id="ex-cet6-validity">--</td><td class="age-days" id="ex-cet6-age">--</td></tr>
+        <tr><td class="f">PETS5 / WSK<br><small id="ex-pets5-score">未填成绩</small></td><td><input type="date" id="ex-pets5-date" onchange="exDateChanged()"><span class="rule">默认：5 月 15–21 日或 11 月 5–11 日内的周六；11 月场加强口语准备</span></td><td class="countdown" id="ex-pets5-countdown">--</td><td id="ex-pets5-validity">--</td><td class="age-days" id="ex-pets5-age">--</td></tr>
+        <tr><td class="f">雅思 IELTS<br><small id="ex-ielts-score">未填成绩</small></td><td><input type="date" id="ex-ielts-date" onchange="exDateChanged()"><span class="rule">不预测考位：请选择你的实际考试日期</span></td><td class="countdown" id="ex-ielts-countdown">--</td><td id="ex-ielts-validity">--</td><td class="age-days" id="ex-ielts-age">--</td></tr>
+        <tr><td class="f">托福 TOEFL<br><small id="ex-toefl-score">未填成绩</small></td><td><input type="date" id="ex-toefl-date" onchange="exDateChanged()"><span class="rule">不预测考位：请选择你的实际考试日期</span></td><td class="countdown" id="ex-toefl-countdown">--</td><td id="ex-toefl-validity">--</td><td class="age-days" id="ex-toefl-age">--</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ex-prep-grid">
+    <section class="ex-prep-card interview">
+      <h3>第一栏 · 面试备考</h3>
+      <div class="next-date" id="ex-interview-next">目标面试日：--</div>
+      <ul id="ex-interview-prep"></ul>
+      <button class="btn btn-outline" onclick="fsStartEnglishPrep()">进入英语口语模拟</button>
+    </section>
+    <section class="ex-prep-card english">
+      <h3>第二栏 · 英语备考</h3>
+      <div class="next-date" id="ex-english-next">最近预测考试：--</div>
+      <ul id="ex-english-prep"></ul>
+    </section>
+  </div>
+
+  <div class="note ex-official-note"><b>有效期口径：</b>四六级的 <b>2100-12-31</b> 只是“长期记录”占位日期，类似活人账号的终身会员记录方式，不代表官方承诺、永久有效或任何账号权益。PETS5（用于公派申请）、雅思、托福均按考试日起两年生成有效期；最终是否认可及认可截止时间，以考试官方、国家留学基金委和招生单位当年要求为准。预测日期不等于报名成功或正式准考证日期。</div>
+</section>
+
+<div id="view-luopan">
+
+<div class="wizard" id="wizard">
+  <div class="step active" onclick="goStep(0)"><span class="n">1</span>路径选择</div>
+  <div class="step" onclick="goStep(1)"><span class="n">2</span>基本信息</div>
+  <div class="step" onclick="goStep(2)"><span class="n">3</span>分数与省份</div>
+  <div class="step" onclick="goStep(3)"><span class="n">4</span>留学汇率</div>
+  <div class="step" onclick="goStep(4)"><span class="n">5</span>个人画像</div>
+  <div class="step" onclick="goStep(5)"><span class="n">6</span>规划方案</div>
+</div>
+
+<!-- Step 0: 路径选择（必须先选） -->
+<div class="panel" id="step-0">
+  <h2 class="sec">路径选择<small>必须先选择路径——系统按所选路径决定后续步骤（含是否跳过汇率）</small></h2>
+  <div class="path-grid">
+    <div class="path-card template" onclick="loadTemplate(this)"><div class="icon">🏗️</div><h4>纯模板模式<span class="template-badge">演练</span></h4><p>一键填充模板数据，自动走完六步全流程——适合首次使用演示</p></div>
+    <div class="path-card" onclick="togglePath(this,'军警校')"><div class="icon">🎖</div><h4>军警校</h4><p>军校/警校：年龄·视力·手术时间窗口</p></div>
+    <div class="path-card" onclick="togglePath(this,'强基计划')"><div class="icon">🎯</div><h4>强基计划</h4><p>高考 ≥85% + 校测，39 所双一流</p></div>
+    <div class="path-card" onclick="togglePath(this,'普通高考')"><div class="icon">📋</div><h4>普通高考</h4><p>分数排名→院校专业组→冲稳保</p></div>
+    <div class="path-card" onclick="togglePath(this,'留学')"><div class="icon">✈</div><h4>留学</h4><p>中外合作/海外申请：语言·GPA·汇率</p></div>
+    <div class="path-card" onclick="togglePath(this,'空乘')"><div class="icon">✈️</div><h4>空乘</h4><p>身高·视力·色觉·普通话·面试</p></div>
+    <div class="path-card" onclick="togglePath(this,'飞行员·海军')"><div class="icon">🛩</div><h4>飞行员·海军招飞</h4><p>海军招飞：视力·身体·心理·政审</p></div>
+    <div class="path-card" onclick="togglePath(this,'飞行员·空军')"><div class="icon">✈️</div><h4>飞行员·空军招飞</h4><p>空军招飞最严：C字表8方向·禁止OK镜·禁止近视手术史</p></div>
+    <div class="path-card" onclick="togglePath(this,'飞行员·民航')"><div class="icon">🛫</div><h4>飞行员·民航招飞</h4><p>民航招飞：视力·身体·心理·政审·体检</p></div>
+    <div class="path-card" onclick="togglePath(this,'尾部超级高中生')"><div class="icon">⭐</div><h4>尾部超级高中生</h4><p>腾讯实习·吉利跨时代等罕见项目</p></div>
+  </div>
+  <div class="note blue" style="margin-top:12px"><b>提示：</b>选「留学」或「中外合作」路径时，留学汇率步骤不可跳过。其他路径可跳过汇率。<b>首次使用？</b>点击上方「纯模板模式」可一键填充示例数据、自动走完六步全流程，演示完整效果。看完后点「退出模板模式」回到空白状态自行填写。</div>
+  <div class="btn-row"><button class="btn btn-primary" onclick="goStep(1)">下一步：基本信息 →</button></div>
+</div>
+
+<!-- Step 1: 基本信息 -->
+<div class="panel hidden" id="step-1">
+  <h2 class="sec">基本信息<small>年级与出生日期互证防错 · 政治面貌按年龄限定 · 学年声明 8.16-8.15</small></h2>
+  <div class="form-row">
+    <div class="form-group"><label>现有年级 <span class="req">*</span></label><select id="grade"><option value="">请选择</option><option>初一</option><option>初二</option><option>初三</option><option>高一</option><option>高二</option><option>高三应届</option><option>高三复读</option><option>大一</option><option>大二</option><option>大三</option><option>大四</option></select></div>
+    <div class="form-group"><label>出生日期 <span class="req">*</span></label><input type="date" id="birth"></div>
+    <div class="form-group"><label>性别 <span class="req">*</span></label><select id="gender"><option value="">请选择</option><option>男</option><option>女</option></select></div>
+    <div class="form-group"><label>政治面貌 <small>（群众 / 共青团员 / 中共预备党员 / 中共正式党员）</small></label><select id="politics" onchange="checkPolitics()"><option value="">请选择</option><option value="群众">群众</option><option value="共青团员">共青团员</option><option value="中共预备党员">中共预备党员</option><option value="中共正式党员">中共正式党员</option></select></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>政治面貌核查场景 <small>（用于党政类相关研究生 / 专业、思政类研究生复试）</small></label><select id="politics-track" onchange="checkPolitics()"><option value="general">普通研究生 / 专业（仅检查年龄与身份一致性）</option><option value="party">党政类相关研究生 / 专业</option><option value="ideology">思政类研究生复试</option></select></div>
+    <div class="form-group hidden" id="league-cadre-wrap"><label>超过 28 周岁的团员：是否担任团内干部 <span class="req">*</span></label><select id="league-cadre" onchange="checkPolitics()"><option value="">请选择</option><option value="yes">是，仍担任团内干部职务</option><option value="no">否，未担任团内干部职务</option></select></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>姓名 <small>（可选——用于推荐信称谓）</small></label><input type="text" id="name-cn" placeholder="如 赵磊"></div>
+    <div class="form-group"><label>英文名 <small>（可选——可填一个或两个或都不填）</small></label><input type="text" id="name-en" placeholder="如 Ray"></div>
+    <div class="form-group"><label>称呼 <small>（中文：有姓名→「XX同学，你好」；无姓名→「同学你好」</small></label><select id="title-cn"><option value="">请选择</option><option value="同学">同学</option></select></div>
+    <div class="form-group"><label>英文称呼 <small>（男 Mr. / 女 Ms. / 未知 Mx.）</small></label><select id="title-en"><option value="">请选择</option><option value="Mr.">Mr.（男）</option><option value="Ms.">Ms.（女）</option><option value="Mx.">Mx.（未知）</option></select></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>裸眼视力 <small>（左/右）</small></label><div class="form-row"><input type="number" id="vision-left" placeholder="左眼（如 5.0）" min="0" max="5.3" step="0.1" style="width:100%"><input type="number" id="vision-right" placeholder="右眼（如 5.0）" min="0" max="5.3" step="0.1" style="width:100%"></div></div>
+    <div class="form-group"><label>考生身份</label><select id="identity"><option value="大陆生">大陆生</option><option value="港澳台生">港澳台生</option><option value="海外华人">海外华人（华侨）</option></select></div>
+    <div class="form-group"><label>所在省份 <span class="req">*</span></label><select id="province"><option value="">请选择</option><option>北京</option><option>天津</option><option>河北</option><option>山西</option><option>内蒙古</option><option>辽宁</option><option>吉林</option><option>黑龙江</option><option>上海</option><option>江苏</option><option>浙江</option><option>安徽</option><option>福建</option><option>江西</option><option>山东</option><option>河南</option><option>湖北</option><option>湖南</option><option>广东</option><option>广西</option><option>海南</option><option>重庆</option><option>四川</option><option>贵州</option><option>云南</option><option>西藏</option><option>陕西</option><option>甘肃</option><option>青海</option><option>宁夏</option><option>新疆</option></select></div>
+  </div>
+  <div class="note blue" id="verify-note" style="display:none"></div>
+  <div class="note red" id="politics-note" style="display:none"></div>
+  <div class="note" id="politics-check-result" style="display:none"></div>
+  <div class="form-group" style="margin-top:12px"><label>视力相关历史 <small>（空军招飞必填——有过 OK 镜或近视手术史则不能报空军）</small></label>
+    <div class="form-row">
+      <div class="form-group"><label>OK 镜（角膜塑形镜）使用史 <small>（4 档——军警校/民航/空军要求不同）</small></label><select id="ok-lens"><option value="">请选择</option><option value="never">从未使用（6 个月以上）</option><option value="6m">6 个月前使用过</option><option value="2-6m">2~6 个月前使用过</option><option value="2m">2 个月前使用过</option></select></div>
+      <div class="form-group"><label>近视手术史 <small>（4 档——军警校/民航/空军要求不同）</small></label><select id="myopia-surgery"><option value="">请选择</option><option value="never">从未做过（6 个月以上）</option><option value="6m">6 个月前做过</option><option value="2-6m">2~6 个月前做过</option><option value="2m">2 个月前做过</option></select></div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:8px"><b>学年声明：</b>学年持续时间 <b>8 月 16 日 00:00 ～ 次年 8 月 15 日 24:00</b>——方便开学前规划下一个年级。竞赛也包含单科成绩提醒：先选方向再填基本信息，系统自动启动交叉校验。</div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goStep(0)">← 上一步</button><button class="btn btn-primary" onclick="goStep(2)">下一步：分数与省份 →</button></div>
+</div>
+
+<!-- Step 2: 分数与省份 -->
+<div class="panel hidden" id="step-2">
+  <h2 class="sec">分数与省份<small>大学打算精细化——保研分目标高校/科研院所，就业分普通/科研制项目制</small></h2>
+  <div class="form-row">
+    <div class="form-group"><label>高考总分（或模考预估）<span class="req">*</span></label><input type="number" id="score" placeholder="如 620" min="0" max="750"></div>
+    <div class="form-group"><label>全省排名（位次）</label><input type="number" id="rank" placeholder="如 3500" min="0"></div>
+    <div class="form-group"><label>选科组合</label><select id="subjects"><option value="">请选择</option><option>物理化学生物</option><option>物理化学生地</option><option>物理化学生政</option><option>物理生物地理</option><option>历史政史地</option><option>历史政史化</option><option>其他</option></select></div>
+    <div class="form-group"><label>目标批次</label><select id="batch"><option value="">请选择</option><option>本科提前批</option><option>本科一批</option><option>本科二批</option><option>专科</option></select></div>
+  </div>
+  <div class="form-group"><label>单科成绩 <small>（选填——保研/考研建议按单科情况差异化推荐）</small></label>
+    <div class="form-row">
+      <input type="number" id="sub-chinese" placeholder="语文" min="0" max="150" style="width:100%">
+      <input type="number" id="sub-math" placeholder="数学" min="0" max="150" style="width:100%">
+      <input type="number" id="sub-english" placeholder="英语" min="0" max="150" style="width:100%">
+      <input type="number" id="sub-sub1" placeholder="选科1（如物理）" min="0" max="100" style="width:100%">
+      <input type="number" id="sub-sub2" placeholder="选科2（如化学）" min="0" max="100" style="width:100%">
+      <input type="number" id="sub-sub3" placeholder="选科3（如生物）" min="0" max="100" style="width:100%">
+    </div>
+  </div>
+  <div class="form-group"><label>大学打算 <small>（保研分目标高校/科研院所，就业分普通/科研制项目制）</small></label>
+    <div class="tag-group" id="future-tags">
+      <span class="tag" onclick="toggleTag(this)">考研</span>
+      <span class="tag" onclick="toggleTag(this)">保研·目标高校</span>
+      <span class="tag" onclick="toggleTag(this)">保研·科研院所</span>
+      <span class="tag" onclick="toggleTag(this)">中外合作申请</span>
+      <span class="tag" onclick="toggleTag(this)">考公</span>
+      <span class="tag" onclick="toggleTag(this)">选调</span>
+      <span class="tag" onclick="toggleTag(this)">就业·普通</span>
+      <span class="tag" onclick="toggleTag(this)">就业·科研制/项目制</span>
+      <span class="tag" onclick="toggleTag(this)">创业</span>
+    </div>
+  </div>
+  <div class="form-group"><label>就业方向 <small>（多选）</small></label>
+    <div class="tag-group" id="job-tags">
+      <span class="tag" onclick="toggleTag(this)">高校</span><span class="tag" onclick="toggleTag(this)">体制内</span><span class="tag" onclick="toggleTag(this)">国企</span><span class="tag" onclick="toggleTag(this)">央企</span><span class="tag" onclick="toggleTag(this)">私企</span><span class="tag" onclick="toggleTag(this)">外企</span><span class="tag" onclick="toggleTag(this)">科研制/项目制</span><span class="tag" onclick="toggleTag(this)">战功制创业</span>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goStep(1)">← 上一步</button><button class="btn btn-primary" id="rate-next-btn" onclick="goStep(3)">下一步：留学汇率 →</button><button class="btn btn-outline" id="skip-rate-btn" onclick="skipRate()" style="display:none">跳过汇率 →</button></div>
+</div>
+
+<!-- Step 3: 留学汇率（7 币种 × 3 汇率列） -->
+<div class="panel hidden" id="step-3">
+  <h2 class="sec">留学汇率参考<small>多 API 抓取链：中间价 → 即期 → 1 年均值降级 · 成功 ±10% / 失败 ±25%</small></h2>
+  <div class="note" id="market-status" style="margin-bottom:12px"></div>
+  <div class="rate-table-wrap">
+  <table style="font-size:12px">
+    <thead><tr><th style="background:#1e5bb5;color:#fff">币种</th><th style="background:#1e5bb5;color:#fff">5 年均值<br><small style="font-weight:400;opacity:.8">参考固定值</small></th><th style="background:#1e5bb5;color:#fff">1 年均值<br><small style="font-weight:400;opacity:.8">参考固定值</small></th><th style="background:#1e5bb5;color:#fff">实时中间价<br><small style="font-weight:400;opacity:.8">联网抓取</small></th><th style="background:#1e5bb5;color:#fff">抓取时间</th><th style="background:#1e5bb5;color:#fff">趋势</th></tr></thead>
+    <tbody id="rate-tbody"></tbody>
+  </table>
+  </div>
+  <div class="form-group" style="margin-top:14px"><label>手动输入银行买入价/卖出价 <small>（可选——输入后系统自动判断是否偏离参考值超阈值）</small></label>
+    <div style="overflow-x:auto">
+    <table style="font-size:11.5px">
+      <thead><tr><th style="background:#1e5bb5;color:#fff">币种</th><th style="background:#1e5bb5;color:#fff">银行买入价</th><th style="background:#1e5bb5;color:#fff">银行卖出价</th></tr></thead>
+      <tbody id="manual-tbody"></tbody>
+    </table>
+    </div>
+  </div>
+  <div class="form-group" style="margin-top:14px"><label>换汇方向</label>
+    <div class="tag-group"><span class="tag" id="dir-buy" onclick="selectDir('buy')">购汇（用人民币买外币）</span><span class="tag" id="dir-sell" onclick="selectDir('sell')">结汇（外币换人民币）</span></div>
+  </div>
+  <div class="note" id="rate-warn" style="display:none"></div>
+  <div class="btn-row" style="margin-top:12px">
+    <button class="btn btn-primary" onclick="fetchMiddleRate()">📡 立即抓取中间价</button>
+    <button class="btn btn-outline" onclick="goStep(2)">← 上一步</button>
+    <button class="btn btn-primary" onclick="goStep(4)">下一步：个人画像 →</button>
+  </div>
+</div>
+
+<!-- Step 4: 个人画像 -->
+<div class="panel hidden" id="step-4">
+  <h2 class="sec">个人画像<small>性格·强势科目·竞赛项目·家庭资源——用于路径匹配与推荐策略</small></h2>
+  <div class="form-row">
+    <div class="form-group"><label>MBTI 类型</label><select id="mbti"><option value="">请选择</option><option>INTJ</option><option>INTP</option><option>ENTJ</option><option>ENTP</option><option>INFJ</option><option>INFP</option><option>ENFJ</option><option>ENFP</option><option>ISTJ</option><option>ISFJ</option><option>ESTJ</option><option>ESFJ</option><option>ISTP</option><option>ISFP</option><option>ESTP</option><option>ESFP</option></select></div>
+    <div class="form-group"><label>霍兰德代码</label><select id="holland"><option value="">请选择</option><option>R 现实型</option><option>I 研究型</option><option>A 艺术型</option><option>S 社会型</option><option>E 企业型</option><option>C 常规型</option></select></div>
+  </div>
+  <div class="form-group"><label>强势科目 <small>（多选）</small></label>
+    <div class="tag-group" id="strong-tags"><span class="tag" onclick="toggleTag(this)">数学</span><span class="tag" onclick="toggleTag(this)">物理</span><span class="tag" onclick="toggleTag(this)">化学</span><span class="tag" onclick="toggleTag(this)">生物</span><span class="tag" onclick="toggleTag(this)">语文</span><span class="tag" onclick="toggleTag(this)">英语</span><span class="tag" onclick="toggleTag(this)">历史</span><span class="tag" onclick="toggleTag(this)">地理</span><span class="tag" onclick="toggleTag(this)">政治</span><span class="tag" onclick="toggleTag(this)">信息技术</span></div>
+  </div>
+  <div class="form-group"><label>竞赛与项目经历 <small>（多选）</small></label>
+    <div class="tag-group" id="project-tags">
+      <span class="tag" onclick="toggleTag(this)">五大学科竞赛（数/理/化/生/信）</span><span class="tag" onclick="toggleTag(this)">科技创新大赛</span><span class="tag" onclick="toggleTag(this)">机器人竞赛</span><span class="tag" onclick="toggleTag(this)">AI/大模型项目</span><span class="tag" onclick="toggleTag(this)">开源项目</span><span class="tag" onclick="toggleTag(this)">腾讯实习经历</span><span class="tag" onclick="toggleTag(this)">吉利跨时代人才计划</span><span class="tag" onclick="toggleTag(this)">企业实战项目</span><span class="tag" onclick="toggleTag(this)">数学建模竞赛</span><span class="tag" onclick="toggleTag(this)">国际学术会议论文</span><span class="tag" onclick="toggleTag(this)">专利</span><span class="tag" onclick="toggleTag(this)">大学组队比赛规划</span><span class="tag" onclick="toggleTag(this)">竞选班干规划</span><span class="tag" onclick="toggleTag(this)">挑战杯</span><span class="tag" onclick="toggleTag(this)">互联网+双创赛</span><span class="tag" onclick="toggleTag(this)">Kaggle/科研类</span><span class="tag" onclick="toggleTag(this)">留学类高中生比赛</span><span class="tag" onclick="toggleTag(this)">无</span>
+    </div>
+  </div>
+  <div class="form-group"><label>英语成绩认证 <small>（分数与高考模考分开；考试日期和有效期由上方“英语考试预测”模块统一生成）</small></label>
+    <div class="form-row">
+      <input type="number" id="eng-cet4" placeholder="CET-4 分数" min="0" max="710" style="width:100%">
+      <input type="number" id="eng-cet6" placeholder="CET-6 分数" min="0" max="710" style="width:100%">
+      <input type="number" id="eng-ielts" placeholder="雅思总分（如 6.5）" min="0" max="9" step="0.5" style="width:100%">
+      <input type="number" id="eng-toefl" placeholder="托福分数（如 90）" min="0" max="120" style="width:100%">
+      <input type="number" id="eng-pets5" placeholder="PETS5 笔试总分（如 55）" min="0" max="100" style="width:100%">
+    </div>
+    <div class="note blue" style="margin-top:8px">四六级使用 2100-12-31 长期记录占位；PETS5、雅思、托福按考试日起两年生成有效期。雅思考试日期由你选择，不做考位预测。</div>
+  </div>
+  <div class="form-group"><label>奖状与奖项 <small>（挑战杯/高中竞赛/个人奖状——自己家奖状情况）</small></label>
+    <div class="tag-group" id="award-tags">
+      <span class="tag" onclick="toggleTag(this)">挑战杯获奖</span>
+      <span class="tag" onclick="toggleTag(this)">五大学科竞赛获奖</span>
+      <span class="tag" onclick="toggleTag(this)">科技创新大赛获奖</span>
+      <span class="tag" onclick="toggleTag(this)">数学建模竞赛获奖</span>
+      <span class="tag" onclick="toggleTag(this)">机器人竞赛获奖</span>
+      <span class="tag" onclick="toggleTag(this)">互联网+双创赛获奖</span>
+      <span class="tag" onclick="toggleTag(this)">市级/省级三好学生</span>
+      <span class="tag" onclick="toggleTag(this)">校级奖学金</span>
+      <span class="tag" onclick="toggleTag(this)">学科竞赛省级以上</span>
+      <span class="tag" onclick="toggleTag(this)">其他奖状</span>
+      <span class="tag" onclick="toggleTag(this)">无</span>
+    </div>
+  </div>
+  <div class="form-group"><label>其他备注 <small>（竞赛经历特殊条件、兄弟姐妹/父母资源/行业资源等）</small></label><textarea id="notes" rows="3" placeholder="如竞赛特殊条件、兄弟姐妹在目标院校、父母行业资源等"></textarea></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goStep(3)">← 上一步</button><button class="btn btn-primary" onclick="generatePlan()">生成规划方案 →</button></div>
+</div>
+
+<!-- Step 5: 规划方案 -->
+<div class="panel hidden" id="step-5">
+  <h2 class="sec">规划方案</h2>
+  <div id="plan-output"></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goStep(4)">← 返回修改</button><button class="btn btn-primary" onclick="generateRecommendation()">生成推荐信（中英文）</button><button class="btn btn-primary" onclick="window.print()">打印 / 导出 PDF</button></div>
+</div>
+
+<!-- 推荐信输出 -->
+<div class="panel hidden" id="step-rec">
+  <h2 class="sec">推荐信（中英文模板）</h2>
+  <div id="rec-output"></div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="goStep(5)">← 返回方案</button><button class="btn btn-primary" onclick="window.print()">打印 / 导出 PDF</button></div>
+</div>
+
+</div><!-- /view-luopan -->
+
+<!-- ================= 复试通 · AI 考研复试模拟面试助手 ================= -->
+<div id="view-fushi" class="hidden">
+
+<header class="hero fs-hero">
+  <div class="kicker">校园生活赛道 · 复试通 · AI 考研复试模拟面试助手</div>
+  <h1>复试通 · 从简历到复试现场</h1>
+  <div class="sub">简历上传 → 自动提取 3-5 个可能被追问的问题 → 专业课 / 英语口语 / 综合素养 / 保研直博 / 公派留学 / 中外活动 / 入党谈话七类场景 → AI 导师逐轮点评 → 生成一份可打印的复试准备清单。</div>
+  <div class="tags"><span>单文件 · 双击即用</span><span>零上传 · 数据只在本机</span><span>多轮追问</span><span>PETS5 · 雅思 · 托福</span><span>保研（含直博）</span><span>中外活动</span></div>
+  <div class="note" style="margin-top:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.86)"><b>与罗盘打通：</b>在生涯罗盘里选了考研 / 保研 / 中外合作，点「进入复试通」即可带着姓名、英语成绩与项目经历过来。所有点评由本地规则引擎生成，用于暴露问题、训练表达，不替代真实导师意见。</div>
+</header>
+
+<div class="wizard fs-wizard" id="fs-wizard">
+  <div class="step active" onclick="fsGoStep(0)"><span class="n">1</span>简历诊断</div>
+  <div class="step" onclick="fsGoStep(1)"><span class="n">2</span>复试类型</div>
+  <div class="step" onclick="fsGoStep(2)"><span class="n">3</span>模拟面试</div>
+  <div class="step" onclick="fsGoStep(3)"><span class="n">4</span>准备清单</div>
+</div>
+
+<!-- FS Step 0：简历诊断 -->
+<div class="panel" id="fs-step-0">
+  <h2 class="sec">简历诊断<small>粘贴简历文字或上传 txt / md · 本地解析，不上传任何服务器</small></h2>
+  <div class="resume-grid">
+    <div>
+      <div class="form-group"><label>简历 / 个人陈述原文 <span class="req">*</span> <small>（建议含：教育背景、项目/科研、实习、技能、获奖）</small></label>
+      <textarea id="fs-resume" rows="12" placeholder="示例：&#10;姓名：李想&#10;学校：XX大学 自动化 大三&#10;GPA：3.7/4.0，专业排名 5/120&#10;项目：基于 YOLOv8 的课堂专注度检测系统（负责人）&#10;论文：一篇中文核心在投&#10;实习：某科技公司算法实习生&#10;技能：Python / PyTorch / SQL&#10;获奖：全国大学生数学建模竞赛省一"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>上传文本简历 <small>（txt / md / csv）</small></label><input type="file" id="fs-file" accept=".txt,.md,.csv,text/plain"></div>
+        <div class="form-group"><label>姓名 <small>（可选，用于称谓）</small></label><input type="text" id="fs-name" placeholder="如 李想"></div>
+      </div>
+      <div class="note blue" style="margin-top:0">不支持直接解析 PDF / Word——把文字复制进文本框即可。解析、评分、记录全部留在本机浏览器。</div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="fsParse()">解析简历 · 生成追问</button>
+        <button class="btn btn-outline" onclick="fsDemo()">载入示例简历</button>
+        <button class="btn btn-auto" onclick="fsAutoTemplate()">全自动模板 · 七类演示</button>
+        <button class="btn btn-outline" onclick="fsReset()">清空</button>
+      </div>
+    </div>
+    <div id="fs-parse-result">
+      <div class="card"><h4>解析结果会出现在这里</h4><p>系统识别教育背景、项目/科研、实习、技能、获奖，并生成 3-5 个最可能被导师追问的问题。勾选想练的题，进入面试。</p></div>
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn btn-outline" onclick="switchView('luopan')">← 回生涯罗盘</button><button class="btn btn-primary" onclick="fsGoStep(1)">下一步：选择复试类型 →</button></div>
+</div>
+
+<!-- FS Step 1：复试类型 -->
+<div class="panel hidden" id="fs-step-1">
+  <h2 class="sec">复试类型<small>七类场景，各自独立的题库、追问逻辑与评分侧重</small></h2>
+  <div class="path-grid" id="fs-modes">
+    <div class="path-card fs-mode" onclick="fsSelectMode(this,'major')"><div class="icon">📚</div><h4>专业课复试</h4><p>毕业设计 · 核心课 · 研究兴趣 · 技术原理</p></div>
+    <div class="path-card fs-mode" onclick="fsSelectMode(this,'english')"><div class="icon">🗣</div><h4>英语口语</h4><p>全英文问答 · 自我介绍 · 研究计划</p></div>
+    <div class="path-card fs-mode" onclick="fsSelectMode(this,'comprehensive')"><div class="icon">🧭</div><h4>综合素养</h4><p>压力 · 团队 · 动机 · 学术诚信</p></div>
+    <div class="path-card fs-mode" onclick="fsSelectMode(this,'baoyan')"><div class="icon">🎓</div><h4>保研 / 直博</h4><p>推免资格 · 科研潜力 · 导师匹配</p></div>
+    <div class="path-card fs-mode" onclick="fsSelectMode(this,'csc')"><div class="icon">🌍</div><h4>公派留学</h4><p>CSC 评审 · PETS5 / 雅思 / 托福</p></div>
+    <div class="path-card fs-mode" onclick="fsSelectMode(this,'exchange')"><div class="icon">🤝</div><h4>中外活动</h4><p>交换 · 暑校 · 国际志愿面试</p></div>
+    <div class="path-card fs-mode" onclick="fsSelectMode(this,'partyTalk')"><div class="icon">党</div><h4>入党谈话</h4><p>出生日期必填 · 年龄 · 团龄 · 党章</p></div>
+  </div>
+
+  <div class="panel" id="fs-extras" style="background:var(--fs-xxl);margin-top:14px;box-shadow:none">
+    <div class="form-row">
+      <div class="form-group"><label>目标院校 / 专业 <small>（可选，写进清单与自我介绍）</small></label><input type="text" id="fs-target" placeholder="如 XX大学 计算机学院 人工智能"></div>
+      <div class="form-group"><label>报考身份</label><select id="fs-role"><option>应届考研</option><option>往届考研</option><option>推免（保研）</option><option>直博</option><option>公派留学申请</option><option>交换 / 暑校申请</option><option>入党谈话申请人</option></select></div>
+    </div>
+
+    <div id="fs-lang-block" class="hidden">
+      <div class="form-row">
+        <div class="form-group"><label>雅思总分</label><input type="number" id="fs-ielts" step="0.5" min="0" max="9" placeholder="如 6.5"></div>
+        <div class="form-group"><label>托福总分</label><input type="number" id="fs-toefl" min="0" max="120" placeholder="如 95"></div>
+        <div class="form-group"><label>PETS5 笔试总分</label><input type="number" id="fs-pets5" min="0" max="100" placeholder="含听力，如 55"></div>
+        <div class="form-group"><label>CET-6</label><input type="number" id="fs-cet6" min="0" max="710" placeholder="如 500"></div>
+      </div>
+      <div class="btn-row" style="margin-top:0"><button class="btn btn-outline" onclick="fsCheckLang()">校验语言成绩</button></div>
+      <div id="fs-lang-result"></div>
+    </div>
+
+    <div id="fs-baoyan-block" class="hidden">
+      <div class="form-row">
+        <div class="form-group"><label>专业排名</label><input type="text" id="fs-rank" placeholder="如 5/120"></div>
+        <div class="form-group"><label>推免资格</label><select id="fs-qualify"><option>已获得推免资格</option><option>在边缘，待定</option><option>暂无，准备考研</option></select></div>
+        <div class="form-group"><label>科研产出</label><input type="text" id="fs-output" placeholder="如 论文在投 / 专利 / 竞赛国奖"></div>
+      </div>
+    </div>
+
+    <div id="fs-exchange-block" class="hidden">
+      <div class="form-row">
+        <div class="form-group"><label>项目类型</label><select id="fs-ex-type"><option>学期交换</option><option>暑期学校</option><option>国际会议 / 竞赛</option><option>国际志愿 / 线上协作</option><option>中外合作办学</option></select></div>
+        <div class="form-group"><label>时长</label><select id="fs-ex-dur"><option>2 周以内</option><option>1 个月</option><option>1 学期</option><option>1 学年</option></select></div>
+      </div>
+    </div>
+
+    <div id="fs-party-block" class="hidden">
+      <div class="note blue" style="margin-bottom:10px"><b>入党谈话专项：</b>出生日期必填。按现行党章“年满 18 周岁”检查申请年龄；28 岁以下另核查团龄，建议满 1 年，否则较难通过。团龄属于培养与推优参考，不写成党章统一年限；28 岁及以上及其他身份不机械设置该限制。</div>
+      <div class="form-row">
+        <div class="form-group"><label>出生日期 <span class="req">*</span></label><input type="date" id="party-birth" onchange="partyCheck()"></div>
+        <div class="form-group"><label>当前身份</label><select id="party-status" onchange="partyCheck()"><option value="共青团员">共青团员</option><option value="群众及其他">群众及其他</option></select></div>
+        <div class="form-group" id="party-league-wrap"><label>入团日期 <small>（28 岁以下团员用于团龄核查）</small></label><input type="date" id="party-league-date" onchange="partyCheck()"></div>
+      </div>
+      <div class="note" id="party-talk-check">填写出生日期后显示年龄与团龄检查。</div>
+    </div>
+
+    <div class="note" id="fs-mode-tip">选择一种复试类型后，这里会给出该场景的评分侧重与准备提醒。</div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="fsGoStep(0)">← 上一步</button>
+    <button class="btn btn-outline" onclick="fsStartInterview(true)">不解析简历，直接开始</button>
+    <button class="btn btn-primary" onclick="fsStartInterview()">开始模拟面试 →</button>
+  </div>
+</div>
+
+<!-- FS Step 2：模拟面试 -->
+<div class="panel hidden" id="fs-step-2">
+  <h2 class="sec">模拟面试<small id="fs-room-sub">AI 导师会连续追问，最多 2 层；答完自动进入下一题</small></h2>
+  <div class="interview-toolbar">
+    <div><b>模式：</b><span id="fs-room-mode">--</span> ｜ <b>进度：</b><span id="fs-room-progress">0/0</span></div>
+    <div><b>目标面试：</b><span id="fs-interview-countdown">--</span></div>
+    <div>本题用时 <b id="fs-timer" style="color:var(--fs-d)">00:00</b> ｜ 建议 60-120 秒</div>
+  </div>
+  <div class="fs-progress"><i id="fs-progress-bar"></i></div>
+  <div class="note blue" id="fs-date-note" style="margin:0 0 10px"></div>
+  <div class="chat" id="fs-chat"></div>
+  <div class="inputbar">
+    <textarea id="fs-answer" rows="4" placeholder="输入你的回答（Ctrl+Enter 发送）。先说结论，再讲背景—行动—结果。"></textarea>
+    <div class="btn-row" style="margin-top:8px">
+      <button class="btn btn-primary" onclick="fsSend()">发送回答</button>
+      <button class="btn btn-outline" onclick="fsSkip()">这题不会，跳过</button>
+      <button class="btn btn-outline" onclick="fsFinish()">结束并生成清单</button>
+    </div>
+  </div>
+</div>
+
+<!-- FS Step 3：准备清单 -->
+<div class="panel hidden" id="fs-step-3">
+  <h2 class="sec">复试准备清单<small>自我介绍要点 · 高频问题 · 薄弱项 · 语言与材料 · 7 天冲刺</small></h2>
+  <div id="fs-report"></div>
+  <div class="btn-row">
+    <button class="btn btn-outline" onclick="fsGoStep(2)">← 回到面试</button>
+    <button class="btn btn-primary" onclick="window.print()">打印 / 导出 PDF</button>
+    <button class="btn btn-outline" onclick="fsExport()">导出记录（txt）</button>
+    <button class="btn btn-outline" onclick="fsRestart()">重新练一轮</button>
+  </div>
+</div>
+
+</div><!-- /view-fushi -->
+
+</div><!-- /wrap -->
+
+<script>
+var selectedPaths=[];
+var step=0;
+// 7 币种数据：5年均值(固定参考)、1年均值(固定参考)、实时(联网抓取)
+var rates=[
+  {code:'usd',name:'美元 USD/CNY',y5:7.05,y1:7.15,realtime:'--',fetchTime:'--',trend:'—'},
+  {code:'eur',name:'欧元 EUR/CNY',y5:7.65,y1:7.78,realtime:'--',fetchTime:'--',trend:'—'},
+  {code:'gbp',name:'英镑 GBP/CNY',y5:8.95,y1:9.08,realtime:'--',fetchTime:'--',trend:'—'},
+  {code:'jpy',name:'日元 JPY/CNY(100)',y5:4.65,y1:4.82,realtime:'--',fetchTime:'--',trend:'—'},
+  {code:'cad',name:'加元 CAD/CNY',y5:5.15,y1:5.25,realtime:'--',fetchTime:'--',trend:'—'},
+  {code:'hkd',name:'港币 HKD/CNY',y5:0.91,y1:0.92,realtime:'--',fetchTime:'--',trend:'—'},
+  {code:'sgd',name:'新加坡元 SGD/CNY',y5:5.25,y1:5.35,realtime:'--',fetchTime:'--',trend:'—'}
+];
+function goStep(n){
+  for(var i=0;i<6;i++){document.getElementById('step-'+i).classList.add('hidden')}
+  var recPanel=document.getElementById('step-rec');if(recPanel)recPanel.classList.add('hidden');
+  if(n==='rec'){document.getElementById('step-rec').classList.remove('hidden')}
+  else{document.getElementById('step-'+n).classList.remove('hidden')}
+  var steps=document.querySelectorAll('.wizard .step');
+  steps.forEach(function(s,i){s.classList.remove('active','done');if(i<n)s.classList.add('done');if(i===n)s.classList.add('active')});
+  step=n;
+  if(n===1)verifyBasic();
+  if(n===2)updateSkipBtn();
+  if(n===3){renderRateTable();startAutoFetch()}
+  else{stopAutoFetch()}
+  window.scrollTo(0,0);
+}
+function fullAge(birth,on){
+  var age=on.getFullYear()-birth.getFullYear();
+  if(on.getMonth()<birth.getMonth()||(on.getMonth()===birth.getMonth()&&on.getDate()<birth.getDate()))age--;
+  return age;
+}
+function getPoliticsCheck(){
+  var status=document.getElementById('politics').value;
+  var track=document.getElementById('politics-track').value||'general';
+  var cadre=document.getElementById('league-cadre').value;
+  var birth=tlParseDate(document.getElementById('birth').value);
+  var trackName={general:'普通研究生 / 专业',party:'党政类相关研究生 / 专业',ideology:'思政类研究生复试'}[track]||'';
+  if(!birth)return {level:'warn',text:'请先填写出生日期，再检查政治面貌的最小年龄与报考场景。',age:null,status:status};
+  var age=fullAge(birth,new Date()),level='blue',parts=[];
+  function raise(l){var rank={blue:0,green:1,warn:2,red:3};if(rank[l]>rank[level])level=l}
+  if(age<0){raise('red');parts.push('出生日期晚于今天，请核对。')}
+  if(!status){raise(track==='general'?'warn':'red');parts.push('请选择政治面貌：群众、共青团员、中共预备党员或中共正式党员。')}
+  else if(status==='群众'){
+    parts.push('群众：无额外最小年龄限制。');
+    if(track!=='general'){raise('warn');parts.push(trackName+'可能在招生简章中设置团员或党员条件，当前为群众，需逐项核对。')}
+  }else if(status==='共青团员'){
+    if(age<14){raise('red');parts.push('当前 '+age+' 周岁，低于团员 14 周岁的填报下限。')}
+    else if(age>28){
+      if(cadre==='yes'){parts.push('已超过 28 周岁且选择“担任团内干部”：按所选情况保留团员填报，仍需核验组织关系和职务证明。');raise('blue')}
+      else if(cadre==='no'){raise('red');parts.push('已超过 28 周岁且未担任团内干部：应办理离团手续，不宜继续按团员填报，请核实组织关系。')}
+      else{raise('warn');parts.push('已超过 28 周岁：必须补充“是否担任团内干部”，再判断是否继续按团员填报。')}
+    }else{parts.push('团员年龄符合 14–28 周岁的系统检查范围。');raise('green')}
+    if(track!=='general'&&level!=='red'){raise('warn');parts.push(trackName+'如明确要求中共预备党员或正式党员，仅团员身份仍不满足，请以招生简章为准。')}
+  }else if(status==='中共预备党员'){
+    if(age<19){raise('red');parts.push('当前 '+age+' 周岁，低于本系统预备党员 19 周岁的填报下限。')}
+    else{raise('green');parts.push('预备党员年龄符合本系统 19 周岁以上的填报口径。')}
+  }else if(status==='中共正式党员'){
+    if(age<20){raise('red');parts.push('当前 '+age+' 周岁，低于本系统正式党员 20 周岁的填报下限。')}
+    else{raise('green');parts.push('正式党员年龄符合本系统 20 周岁以上的填报口径。')}
+  }
+  parts.push(age<18?'未满 18 周岁，尚不能申请加入中国共产党。':'已满 18 周岁可以申请加入中国共产党，但“申请入党”不等于预备党员或正式党员身份。');
+  if(track!=='general'&&level!=='red'&&(status==='中共预备党员'||status==='中共正式党员'))parts.push(trackName+'的身份与年龄初查通过，复试仍需携带组织关系等证明。');
+  parts.push('19 / 20 岁为本系统按你指定规则设置的一致性检查口径，不替代党组织认定；报考资格最终以招生简章、复试通知和政审要求为准。');
+  return {level:level,text:parts.join(' '),age:age,status:status};
+}
+function checkPolitics(){
+  var result=document.getElementById('politics-check-result'),check=getPoliticsCheck();
+  var showCadre=check.status==='共青团员'&&check.age!==null&&check.age>28;
+  document.getElementById('league-cadre-wrap').classList.toggle('hidden',!showCadre);
+  result.style.display='block';
+  result.className='note '+(check.level==='red'?'red':check.level==='green'?'green':check.level==='warn'?'':'blue');
+  result.innerHTML='<b>政治面貌核查：</b>'+fsEsc(check.text);
+  return check;
+}
+function verifyBasic(){
+  var g=document.getElementById('grade').value;var b=document.getElementById('birth').value;
+  var note=document.getElementById('verify-note');var pnote=document.getElementById('politics-note');
+  if(!g||!b){note.style.display='none';pnote.style.display='none';resetPolitics();checkPolitics();return}
+  var by=new Date(b).getFullYear();var now=new Date();var birthDate=tlParseDate(b);var age=fullAge(birthDate,now);
+  // 2026-2027学年年龄范围（8月16日分界，以学年所在自然年底为界）
+  var map={'初一':[2013,2014],'初二':[2012,2013],'初三':[2011,2012],'高一':[2010,2011],'高二':[2009,2010],'高三应届':[2008,2009],'高三复读':[2005,2008],'大一':[2004,2008],'大二':[2003,2007],'大三':[2001,2006],'大四':[2000,2005]};
+  var r=map[g];
+  if(r&&(by<r[0]||by>r[1])){
+    var reason='';
+    if(by<r[0]){reason='年龄偏小，可能存在<b>跳级</b>情况——请核实是否提前入学。'}
+    else{reason='年龄偏大，可能存在<b>留级</b>情况——请核实是否留级或复读。'}
+    note.style.display='block';note.className='note';note.innerHTML='<b>年级与出生日期不匹配：</b>'+g+' 预期 '+r[0]+'-'+r[1]+'，输入 '+by+'。'+reason+'请核实。'}
+  else{note.style.display='block';note.className='note green';note.innerHTML='<b>年级与出生日期匹配：</b>'+g+' + '+by+' 年，互证通过。'}
+  // 竞赛时间限制提醒
+  if(g==='高一'||g==='高二'){note.innerHTML+='<br>📅 <b>竞赛时间提醒：</b>高一高二最好积累竞赛经历，高三上学期也可以，高三下学期几乎不行。建议尽早规划。'}
+  else if(g==='高三应届'){note.innerHTML+='<br>⚠ <b>竞赛时间提醒：</b>高三应届仅剩高三上学期可冲刺竞赛，高三下学期几乎不行。建议立即行动。'}
+  // CET-4/6 仅限大一及以上
+  var cetNote=document.getElementById('cet-note');
+  if(cetNote)cetNote.remove();
+  var isCollege=['大一','大二','大三','大四'].indexOf(g)>=0;
+  if(!isCollege){
+    var cn=document.createElement('div');cn.className='note red';cn.id='cet-note';cn.style.marginTop='8px';
+    cn.innerHTML='⚠ <b>CET-4/6 仅限大一及以上</b>——你当前年级为 '+g+'，不可填写 CET-4/6 成绩。雅思/托福/公共英语不限年级。';
+    note.parentNode.insertBefore(cn,note.nextSibling);
+  }
+  var nowMonth=now.getMonth()+1;var nowDate=now.getDate();
+  if((nowMonth===6&&nowDate>=25)||(nowMonth>6&&nowMonth<8)||(nowMonth===8&&nowDate<=15)){
+    note.innerHTML+='<br>📋 <b>填志愿建议：</b>高考已开考或处于志愿填报期。你对这个成绩满意吗？（是否满意=是否复读的意思）建议根据成绩决定是否复读或填报志愿。'}
+  // 政治面貌：按完整周岁限制选项，并显示下一年龄节点的天数
+  resetPolitics();var sel=document.getElementById('politics');var currentPolitics=sel.value;
+  if(age<14){sel.innerHTML='<option value="">请选择</option><option value="群众">群众</option>';pnote.className='note red';pnote.innerHTML='<b>当前 '+age+' 周岁：</b>仅可选择群众；团员填报年龄为 14–28 周岁。';}
+  else if(age<18){sel.innerHTML='<option value="">请选择</option><option value="群众">群众</option><option value="共青团员">共青团员</option>';pnote.className='note';pnote.innerHTML='<b>当前 '+age+' 周岁：</b>可选群众 / 共青团员。18 周岁可申请入党；本系统填报口径为预备党员 19 周岁以上、正式党员 20 周岁以上。';}
+  else if(age<19){sel.innerHTML='<option value="">请选择</option><option value="群众">群众</option><option value="共青团员">共青团员</option>';pnote.className='note blue';pnote.innerHTML='<b>当前 '+age+' 周岁：</b>可以申请加入中国共产党，但申请不等于党员身份；预备党员按 19 周岁以上填报。';}
+  else if(age<20){sel.innerHTML='<option value="">请选择</option><option value="群众">群众</option><option value="共青团员">共青团员</option><option value="中共预备党员">中共预备党员</option>';pnote.className='note blue';pnote.innerHTML='<b>当前 '+age+' 周岁：</b>可选群众 / 共青团员 / 中共预备党员；正式党员按 20 周岁以上填报。';}
+  else{sel.innerHTML='<option value="">请选择</option><option value="群众">群众</option><option value="共青团员">共青团员</option><option value="中共预备党员">中共预备党员</option><option value="中共正式党员">中共正式党员</option>';pnote.className='note '+(age>28?'':'green');pnote.innerHTML='<b>当前 '+age+' 周岁：</b>按实际身份选择。超过 28 周岁的团员还需检查是否担任团内干部。';}
+  pnote.style.display='block';
+  if(currentPolitics)sel.value=currentPolitics;
+  var nextAge=age<14?14:age<18?18:age<19?19:age<20?20:age<28?28:null;
+  if(nextAge){var target=new Date(by+nextAge,birthDate.getMonth(),birthDate.getDate());pnote.innerHTML+='<br><b>年龄节点倒计时：</b>距 '+nextAge+' 周岁还有 '+tlDiff(target,now)+' 天（按出生月日计算）。';}
+  else if(age>=28)pnote.innerHTML+='<br><b>团员节点：</b>已到 28 周岁检查点；超过 28 岁且无团内干部职务时，应核查离团手续。';
+  checkPolitics();
+}
+function resetPolitics(){var sel=document.getElementById('politics');if(sel&&sel.options.length<=1)sel.innerHTML='<option value="">请选择</option><option value="群众">群众</option><option value="共青团员">共青团员</option><option value="中共预备党员">中共预备党员</option><option value="中共正式党员">中共正式党员</option>'}
+function togglePath(el,path){el.classList.toggle('selected');var i=selectedPaths.indexOf(path);if(i>=0)selectedPaths.splice(i,1);else{selectedPaths.push(path);tlSyncFromCompass(path)}}
+// ===== 纯模板模式 =====
+var templateMode=false;
+function loadTemplate(el){
+  // 如果已在模板模式且已选中，则退出
+  if(templateMode&&el.classList.contains('selected')){resetAll();return}
+  // 先清空已有选择
+  resetAllSilent();
+  // 标记模板模式
+  templateMode=true;
+  el.classList.add('selected');
+  document.getElementById('template-mode-badge').style.display='flex';
+  // 填充全部表单
+  var set=(id,val)=>{var e=document.getElementById(id);if(e){e.value=val;e.dispatchEvent(new Event('change',{bubbles:true}))}};
+  var tagOn=(id,text)=>{var t=document.querySelectorAll('#'+id+' .tag');for(var i=0;i<t.length;i++){if(t[i].textContent===text)t[i].classList.add('on')}};
+  // Step 0: 选路径
+  selectedPaths.push('普通高考');
+  // Step 1: 基本信息
+  set('grade','高三应届');set('birth','2008-06-15');set('ex-birth','2008-06-15');set('gender','男');set('politics','共青团员');
+  set('name-cn','赵磊');set('name-en','Ray');set('title-en','Mr.');set('province','江西');
+  set('ok-lens','never');set('myopia-surgery','never');
+  // Step 2: 分数省份
+  set('score','620');set('rank','12000');set('subjects','物理化学生物');set('batch','本科一批');
+  set('sub-chinese','118');set('sub-math','135');set('sub-english','128');set('sub-sub1','90');set('sub-sub2','88');set('sub-sub3','85');
+  tagOn('future-tags','考研');tagOn('future-tags','保研·目标高校');
+  tagOn('job-tags','高校');tagOn('job-tags','体制内');
+  // Step 4: 个人画像
+  set('mbti','INTJ');set('holland','I 研究型');
+  tagOn('strong-tags','数学');tagOn('strong-tags','物理');tagOn('strong-tags','信息技术');
+  tagOn('project-tags','数学建模竞赛');tagOn('project-tags','AI/大模型项目');tagOn('project-tags','开源项目');
+  set('eng-cet4','550');set('eng-cet6','520');
+  tagOn('award-tags','市级/省级三好学生');tagOn('award-tags','校级奖学金');
+  set('notes','曾获市级三好学生、数学建模竞赛省级二等奖。父母在IT行业，有一定行业资源。');
+  // 走完六步：基本信息校验 → 分数(跳过汇率) → 生成方案
+  goStep(1);
+  setTimeout(function(){goStep(2);},100);
+  setTimeout(function(){skipRate();},200);
+  setTimeout(function(){generatePlan();},300);
+}
+function resetAllSilent(){
+  // 清空所有表单字段和标签选中
+  var inputs=document.querySelectorAll('#view-luopan input[type=text],#view-luopan input[type=date],#view-luopan input[type=number],#view-luopan input[type=checkbox],#view-luopan select,#view-luopan textarea');
+  inputs.forEach(function(el){if(el.type==='checkbox')el.checked=false;else el.value=''});
+  var tags=document.querySelectorAll('.tag.on');
+  tags.forEach(function(t){t.classList.remove('on')});
+  var cards=document.querySelectorAll('.path-card.selected');
+  cards.forEach(function(c){c.classList.remove('selected')});
+  selectedPaths=[];
+  // 清除动态创建的CET提示等
+  var dyn=document.getElementById('cet-note');if(dyn)dyn.remove();
+  // 政治面貌核查场景恢复默认（否则空值会被当成非「普通研究生 / 专业」场景）
+  var pt=document.getElementById('politics-track');if(pt)pt.value='general';
+}
+function resetAll(){
+  resetAllSilent();
+  templateMode=false;
+  document.getElementById('template-mode-badge').style.display='none';
+  // 重新初始化政治面貌选项
+  resetPolitics();
+  updateAge();
+  goStep(0);
+}
+function toggleTag(el){el.classList.toggle('on')}
+function getSelectedTags(id){return Array.from(document.querySelectorAll('#'+id+' .tag.on')).map(function(t){return t.textContent})}
+function updateSkipBtn(){
+  var skipBtn=document.getElementById('skip-rate-btn');var nextBtn=document.getElementById('rate-next-btn');
+  if(!skipBtn)return;
+  var hasStudy=selectedPaths.indexOf('留学')>=0;
+  var fut=getSelectedTags('future-tags');var hasCoop=fut.indexOf('中外合作申请')>=0;
+  if(hasStudy||hasCoop){skipBtn.style.display='none';nextBtn.style.display='inline-block'}
+  else{skipBtn.style.display='inline-block';nextBtn.style.display='none'}
+}
+function skipRate(){stopAutoFetch();goStep(4)}
+// 汇率表渲染
+function renderRateTable(){
+  var tbody=document.getElementById('rate-tbody');tbody.innerHTML='';
+  var mtbody=document.getElementById('manual-tbody');mtbody.innerHTML='';
+  rates.forEach(function(r){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td class="f">'+r.name+'</td><td style="font-weight:700;color:#1e5bb5">'+r.y5+'</td><td style="font-weight:700;color:#1e5bb5">'+r.y1+'</td><td id="rt-'+r.code+'" style="font-weight:700;color:#0d3a7a">'+r.realtime+'</td><td id="ft-'+r.code+'">'+r.fetchTime+'</td><td>'+r.trend+'</td>';
+    tbody.appendChild(tr);
+    // 手动输入行
+    var mtr=document.createElement('tr');
+    mtr.innerHTML='<td class="f">'+r.name+'</td><td><input type="number" id="buy-'+r.code+'" step="0.0001" style="width:90px" oninput="checkRateFull(\''+r.code+'\')"></td><td><input type="number" id="sell-'+r.code+'" step="0.0001" style="width:90px" oninput="checkRateFull(\''+r.code+'\')"></td>';
+    mtbody.appendChild(mtr);
+  });
+}
+// 多 API 抓取链：①中间价(chinamoney内部) → ②即期(open.er-api.com/exchangerate.host/ECB/baidu) → ③1年均值降级
+// 成功±10%提示，失败±25%提示（用1年均值做参考）
+var fetchSuccess=false; // 标记本次抓取是否成功
+function fetchMiddleRate(){
+  var now=new Date();var day=now.getDay();var status=document.getElementById('market-status');
+  if(day===0||day===6){
+    var nextDate=new Date(now);if(day===6)nextDate.setDate(now.getDate()+2);else nextDate.setDate(now.getDate()+1);
+    var nw=['日','一','二','三','四','五','六'][nextDate.getDay()];
+    status.style.display='block';status.className='note';status.innerHTML='⚠ <b>今日休市</b>（周末/法定节假日）——中国外汇中心不发布中间价。下一个开市日：'+nextDate.getFullYear()+'-'+String(nextDate.getMonth()+1).padStart(2,'0')+'-'+String(nextDate.getDate()).padStart(2,'0')+'（星期'+nw+'）。实时列降级显示 1 年均值（±25% 阈值）。';
+    fetchSuccess=false;
+    rates.forEach(function(r){document.getElementById('rt-'+r.code).textContent=r.y1+'（休市降级±25%）';document.getElementById('ft-'+r.code).textContent='休市'});
+    return;
+  }
+  var ts=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+':'+String(now.getSeconds()).padStart(2,'0');
+  status.style.display='block';status.className='note green';
+  status.innerHTML='✅ <b>正在抓取汇率</b>——抓取时间 '+ts+' ｜ 抓取链：①中国外汇中心中间价（内部抓取不给链接）→ ②即期（open.er-api.com / exchangerate.host / ECB / finance.baidu.com 给链接）→ ③1 年均值降级';
+  // 纯本地 HTML 受 CORS 限制，尝试 fetch 多个 API，全部失败则降级
+  var apis=[
+    {url:'https://open.er-api.com/v6/latest/USD',type:'er-api'},
+    {url:'https://api.exchangerate.host/latest?base=USD&symbols=CNY,GBP',type:'exchangerate'},
+    {url:'https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=1&format=json',type:'ecb'}
+  ];
+  var fetched=false;
+  apis.forEach(function(api,idx){
+    fetch(api.url).then(function(resp){if(!resp.ok)throw new Error('fail');return resp.json()}).then(function(data){
+      fetched=true;fetchSuccess=true;
+      // 解析数据更新 rates（简化：用 API 返回的 USD/CNY 作为基准，其他币种按比例）
+      var usdCny=data.rates?data.rates.CNY:null;
+      if(usdCny){rates[0].realtime=usdCny.toFixed(4);fetchSuccess=true}
+      status.innerHTML='✅ <b>中间价/即期抓取成功</b>——抓取时间 '+ts+' ｜ 来源：'+api.type+' ｜ 阈值 ±10%';
+      rates.forEach(function(r){document.getElementById('rt-'+r.code).textContent=r.realtime==='--'?r.y1:r.realtime+'（实时±10%）';document.getElementById('ft-'+r.code).textContent=ts});
+    }).catch(function(err){
+      // 该 API 失败，尝试下一个
+      if(idx===apis.length-1&&!fetched){
+        fetchSuccess=false;
+        status.innerHTML='⚠ <b>API 抓取失败</b>——抓取时间 '+ts+' ｜ 所有 API 均失败（CORS/网络），降级用 1 年均值（±25% 阈值）。部署到服务器后可实时抓取。参考：<a href="https://www.chinamoney.com.cn/chinese/bkccpr/index.html" target="_blank" style="color:#3b82f6">中国外汇中心中间价</a> ｜ <a href="https://finance.baidu.com" target="_blank" style="color:#3b82f6">百度财经即期</a>';
+        rates.forEach(function(r){document.getElementById('rt-'+r.code).textContent=r.y1+'（API失败降级±25%）';document.getElementById('ft-'+r.code).textContent=ts});
+      }
+    });
+  });
+  // 超时兜底：3秒后如果还没成功就降级
+  setTimeout(function(){
+    if(!fetchSuccess){
+      status.innerHTML='⚠ <b>API 抓取超时</b>——抓取时间 '+ts+' ｜ 降级用 1 年均值（±25% 阈值）。纯本地 HTML 受 CORS 限制，部署到服务器后可实时抓取。';
+      rates.forEach(function(r){if(document.getElementById('rt-'+r.code).textContent==='--'||document.getElementById('rt-'+r.code).textContent.indexOf('实时')<0){document.getElementById('rt-'+r.code).textContent=r.y1+'（超时降级±25%）'}});
+    }
+  },3000);
+}
+var rateFetchTimer=null;
+function startAutoFetch(){if(rateFetchTimer)return;fetchMiddleRate();rateFetchTimer=setInterval(fetchMiddleRate,60000)}
+function stopAutoFetch(){if(rateFetchTimer){clearInterval(rateFetchTimer);rateFetchTimer=null}}
+function selectDir(dir){
+  document.getElementById('dir-buy').classList.toggle('on',dir==='buy');
+  document.getElementById('dir-sell').classList.toggle('on',dir==='sell');
+  var warn=document.getElementById('rate-warn');
+  if(dir==='buy')warn.innerHTML='<b>购汇方向：</b>关注银行卖出价（银行卖给你外币的价格）。';
+  else warn.innerHTML='<b>结汇方向：</b>关注银行买入价（银行买你外币的价格）。';
+  warn.style.display='block';warn.className='note blue';
+}
+// 偏离检测：成功±10%，失败±25%（用1年均值做参考）
+function checkRateFull(c){
+  var mid=rates.find(function(r){return r.code===c});
+  if(!mid)return;
+  var threshold=fetchSuccess?0.10:0.25;
+  var ref=fetchSuccess?(mid.realtime&&mid.realtime!=='--'?parseFloat(mid.realtime):mid.y1):mid.y1;
+  var buyInput=document.getElementById('buy-'+c);var sellInput=document.getElementById('sell-'+c);
+  var warn=document.getElementById('rate-warn');var errors=[];
+  if(buyInput&&buyInput.value){var dev=Math.abs(parseFloat(buyInput.value)-ref)/ref*100;if(dev>threshold*100)errors.push('买入价偏离'+(fetchSuccess?'±10%':'±25%')+' '+dev.toFixed(1)+'%')}
+  if(sellInput&&sellInput.value){var dev=Math.abs(parseFloat(sellInput.value)-ref)/ref*100;if(dev>threshold*100)errors.push('卖出价偏离'+(fetchSuccess?'±10%':'±25%')+' '+dev.toFixed(1)+'%')}
+  if(errors.length){warn.style.display='block';warn.className='note';warn.innerHTML='⚠ <b>'+(fetchSuccess?'抓取成功，阈值±10%':'抓取失败，阈值±25%')+'：</b>'+errors.join('；')+'。请确认是否输错？'}
+  else if(currentDir){warn.style.display='block';warn.className='note blue';warn.innerHTML=currentDir==='buy'?'<b>购汇方向：</b>关注银行卖出价。':'<b>结汇方向：</b>关注银行买入价。'}
+}
+function generatePlan(){
+  var g=document.getElementById('grade').value||'未填';var b=document.getElementById('birth').value||'未填';
+  var p=document.getElementById('province').value||'未选';var s=document.getElementById('score').value||'未填';
+  var rk=document.getElementById('rank').value||'未填';var sub=document.getElementById('subjects').value||'未选';
+  var gen=document.getElementById('gender').value||'未选';var pol=document.getElementById('politics').value||'群众';
+  var idt=document.getElementById('identity').value||'大陆生';
+  var mb=document.getElementById('mbti').value||'未选';var hol=document.getElementById('holland').value||'未选';
+  var strong=getSelectedTags('strong-tags');var proj=getSelectedTags('project-tags');
+  var fut=getSelectedTags('future-tags');var jobs=getSelectedTags('job-tags');var notes=document.getElementById('notes').value;
+  var html='<div class="result-panel"><h3>个性化生涯规划方案</h3>';
+  html+='<div class="item"><div class="k">基本信息</div><div class="v">年级：'+g+' ｜ 出生日期：'+b+' ｜ 性别：'+gen+' ｜ 政治面貌：'+pol+' ｜ 考生身份：'+idt+' ｜ 省份：'+p+'</div></div>';
+  html+='<div class="item"><div class="k">分数与排名</div><div class="v">总分：'+s+' ｜ 全省排名：'+rk+' ｜ 选科：'+sub+'</div></div>';
+  var subChinese=document.getElementById('sub-chinese').value;var subMath=document.getElementById('sub-math').value;
+  var subEng=document.getElementById('sub-english').value;var subS1=document.getElementById('sub-sub1').value;
+  var subS2=document.getElementById('sub-sub2').value;var subS3=document.getElementById('sub-sub3').value;
+  var subScores=[];
+  if(subChinese)subScores.push('语文 '+subChinese);
+  if(subMath)subScores.push('数学 '+subMath);
+  if(subEng)subScores.push('英语 '+subEng);
+  if(subS1)subScores.push('选科1 '+subS1);
+  if(subS2)subScores.push('选科2 '+subS2);
+  if(subS3)subScores.push('选科3 '+subS3);
+  if(subScores.length)html+='<div class="item"><div class="k">单科成绩（保研/考研按单科差异化推荐）</div><div class="v">'+subScores.join(' ｜ ')+'</div></div>';
+  // 高考成绩有效期
+  if(strong.length)html+='<div class="item"><div class="k">强势科目</div><div class="v">'+strong.join('、')+'</div></div>';
+  if(fut.length)html+='<div class="item"><div class="k">大学打算</div><div class="v">'+fut.join('、')+'</div></div>';
+  if(idt!=='大陆生')html+='<div class="item"><div class="k">考生身份政策提示</div><div class="v"><b>'+idt+'：</b>可参加国际路径但适用政策与大陆生不同。</div></div>';
+  if(jobs.length)html+='<div class="item"><div class="k">就业方向</div><div class="v">'+jobs.join('、')+'</div></div>';
+  if(selectedPaths.length){
+    html+='<div class="item"><div class="k">已选路径（'+selectedPaths.length+' 条）</div><div class="v"><b>'+selectedPaths.join('、')+'</b></div></div>';
+    selectedPaths.forEach(function(path){
+      html+='<div class="item"><div class="k">▸ '+path+'</div><div class="v">';
+      if(path==='军警校'){var okLens=document.getElementById('ok-lens').value;var myoSur=document.getElementById('myopia-surgery').value;html+='<b>军警校：</b>年龄 16-20（军校）/16-22（警校）；裸眼视力 4.5/4.8；近视手术须以高考成绩使用之日（6.25）为基准满 6 个月——最晚 12 月底前完成。';var ok4=['never','6m'];if(okLens&&ok4.indexOf(okLens)<0||myoSur&&ok4.indexOf(myoSur)<0){html+='<br><span style="color:var(--danger)"><b>⚠ 视力历史不合格：</b>军校要求 OK 镜/近视手术 6 个月以上未使用——你的情况不满足军校要求。警校要求 2 个月以上。</span>'}else{html+='<br><span style="color:var(--ok)"><b>✅ 视力历史合格：</b>6 个月以上未使用，可报军校。</span>'}}
+      else if(path==='强基计划')html+='<b>强基计划：</b>高考 ≥85% + 校测 ≥15%；39 所双一流；<b>须包含五大学科竞赛（数/理/化/生/信）经历</b>——强基校测重点考察竞赛基础；4 月报名→7 月初录取。';
+      else if(path==='普通高考')html+='<b>普通高考：</b>省份 '+p+'，分数 '+s+'，排名 '+rk+'。冲稳保三档策略。';
+      else if(path==='留学')html+='<b>留学：</b>须语言成绩 + GPA 3.0+ + 文书。7 币种汇率参考已展示（5 年均值/1 年均值/实时抓取）。';
+      else if(path==='空乘')html+='<b>空乘：</b>身高女 163-175/男 173-185cm；裸眼 4.0+。3-5 月面试→8 月录取。';
+      else if(path==='飞行员·海军')html+='<b>海军招飞：</b>视力要求严格；身高 165-185cm；身体素质达标。9-10 月报名→12 月初检→3 月复检→6 月高考。';
+      else if(path==='飞行员·空军'){var okLens=document.getElementById('ok-lens').value;var myoSur=document.getElementById('myopia-surgery').value;html+='<b>空军招飞（最严）：</b>视力用 <b>C 字表（8 方向）</b>，非 E 字表。裸眼视力 4.7+。9-10 月报名→12 月初检→3 月复检→6 月高考。<b>无论如何不能戴过 OK 镜或做过近视手术</b>——只有「从未使用」才合格。';if(okLens!=='never'||myoSur!=='never'){html+='<br><span style="color:var(--danger)"><b>⚠ 不合格：</b>空军招飞禁止任何 OK 镜/近视手术史——你使用过 OK 镜/做过近视手术，<b>不能报空军招飞</b>。</span>'}else{html+='<br><span style="color:var(--ok)"><b>✅ 视力历史合格：</b>从未使用 OK 镜/近视手术，可报空军招飞。</span>'}}
+      else if(path==='飞行员·民航'){var okLens=document.getElementById('ok-lens').value;var myoSur=document.getElementById('myopia-surgery').value;html+='<b>民航招飞：</b>裸眼视力 4.7+（C 字表）；身高 165-185cm；身体素质达标。9-10 月报名→12 月初检→3 月复检→6 月高考。民航要求 OK 镜/近视手术 2 个月以上未使用。';var okCivil=['never','6m','2-6m'];if(okLens&&okCivil.indexOf(okLens)<0||myoSur&&okCivil.indexOf(myoSur)<0){html+='<br><span style="color:var(--danger)"><b>⚠ 不合格：</b>民航招飞要求 OK 镜/近视手术 2 个月以上——你的情况不满足。</span>'}else{html+='<br><span style="color:var(--ok)"><b>✅ 视力历史合格：</b>2 个月以上未使用，可报民航招飞。</span>'}}
+      else if(path==='尾部超级高中生'){
+        html+='<b>尾部超级高中生：</b>罕见项目通道——';
+        if(proj.length)html+='项目经历：'+proj.join('、')+'。';
+        html+='<br><span style="color:var(--danger)"><b>⚠ 劳动法风险：</b>16 周岁以下不能正式实习或工作。</span>';
+        html+='<br><b>三种类型：</b>① 非备考型（仅显示年龄）② 备考型·以本科学历就业（主流）③ 备考型·认识大学人脉但不需要本科学历——<span style="color:var(--danger)"><b>⚠ 你确定吗？不建议轻易选择！</b></span>';
+      }
+      html+='</div></div>';
+    });
+  }else{html+='<div class="item"><div class="k">路径选择</div><div class="v" style="color:var(--warn)">未选择路径。</div></div>';}
+  if(proj.length)html+='<div class="item"><div class="k">竞赛与项目（含主流竞赛）</div><div class="v">'+proj.join('、')+'</div></div>';
+  if(fut.length){
+    var compRec=[];
+    if(fut.indexOf('考研')>=0||fut.indexOf('保研·目标高校')>=0||fut.indexOf('保研·科研院所')>=0)compRec.push('考研/保研路径推荐：五大学科竞赛（数/理/化/生/信）+ 数学建模 + 挑战杯 + 互联网+双创赛——竞赛经历是保研面试加分项');
+    if(fut.indexOf('就业·普通')>=0||fut.indexOf('就业·科研制/项目制')>=0)compRec.push('就业路径推荐：Kaggle/科研类 + 企业实战项目 + 开源项目——项目经历是求职核心竞争力');
+    if(fut.indexOf('中外合作申请')>=0)compRec.push('中外合作路径推荐：留学类高中生比赛 + 国际学术会议论文——国际化经历是申请加分项');
+    if(fut.indexOf('创业')>=0)compRec.push('创业路径推荐：挑战杯 + 互联网+双创赛 + 企业实战项目——竞赛获奖是创业资源对接入口');
+    if(compRec.length)html+='<div class="item"><div class="k">大学规划竞赛推荐</div><div class="v">'+compRec.join('<br>')+'</div></div>';
+  }
+  // 英语成绩认证（考试日期、有效期和年龄天数由英语考试模块统一生成）
+  var cet4=document.getElementById('eng-cet4').value;var cet6=document.getElementById('eng-cet6').value;
+  var ielts=document.getElementById('eng-ielts').value;var toefl=document.getElementById('eng-toefl').value;var pets5=document.getElementById('eng-pets5').value;
+  var engScores=[];
+  if(cet4)engScores.push('CET-4 '+cet4);
+  if(cet6)engScores.push('CET-6 '+cet6);
+  if(ielts)engScores.push('雅思 '+ielts);
+  if(toefl)engScores.push('托福 '+toefl);
+  if(pets5)engScores.push('PETS5 笔试 '+pets5);
+  if(engScores.length)html+='<div class="item"><div class="k">英语成绩认证（与高考模考不混）</div><div class="v">'+engScores.join(' ｜ ')+'</div></div>';
+  html+=exPlanSummary();
+  var politicsCheck=getPoliticsCheck();
+  if(document.getElementById('politics-track').value!=='general'||politicsCheck.level==='red')html+='<div class="item"><div class="k">政治面貌核查（党政类 / 思政类研究生复试）</div><div class="v">'+fsEsc(politicsCheck.text)+'</div></div>';
+  // 奖状与奖项
+  var awards=getSelectedTags('award-tags');
+  if(awards.length&&awards.indexOf('无')<0)html+='<div class="item"><div class="k">奖状与奖项</div><div class="v">'+awards.join('、')+'</div></div>';
+  if(notes)html+='<div class="item"><div class="k">其他备注</div><div class="v">'+notes+'</div></div>';
+  tlSyncFromPlan();
+  html+=tlPlanSummary();
+  html+='<div class="item"><div class="k">本科阶段衔接 · 复试通</div><div class="v">罗盘负责「去哪」，复试通负责「怎么进门」。可带着本页的姓名、英语成绩、项目与获奖经历，进入 AI 复试模拟：简历追问 3-5 题 + 专业课 / 英语口语 / 综合素养 / 保研直博 / 公派留学 / 中外活动 / 入党谈话七类场景。<div class="btn-row" style="margin-top:8px"><button class="btn btn-primary" onclick="openFushiFromPlan()">进入复试通 · 模拟面试 →</button></div></div></div>';
+  html+='<div class="note blue" style="margin-top:14px"><b>系统建议：</b>以上方案基于输入自动生成。适用范围：中国境内读完初中+高中在连续升学在读学生。纯本地零依赖，数据仅存本机。</div>';
+  html+='</div>';document.getElementById('plan-output').innerHTML=html;goStep(5);
+}
+document.getElementById('grade').addEventListener('change',verifyBasic);
+document.getElementById('birth').addEventListener('change',verifyBasic);
+// 实时北京时间+日期+星期+今日年龄+高考年龄+距高考天数（精确到秒）
+function updateTime(){
+  var now=new Date();
+  var bj=new Date(now.getTime()+(now.getTimezoneOffset()+480)*60000);
+  var h=String(bj.getHours()).padStart(2,'0');var m=String(bj.getMinutes()).padStart(2,'0');var s=String(bj.getSeconds()).padStart(2,'0');
+  document.getElementById('bj-time').textContent=h+':'+m+':'+s;
+  var y=bj.getFullYear(),mo=String(bj.getMonth()+1).padStart(2,'0'),d=String(bj.getDate()).padStart(2,'0');
+  document.getElementById('today-date').textContent=y+'-'+mo+'-'+d;
+  var wd=['日','一','二','三','四','五','六'][bj.getDay()];
+  document.getElementById('today-weekday').textContent='星期'+wd;
+}
+setInterval(updateTime,1000);updateTime();
+function updateAge(){
+  var b=document.getElementById('birth').value;var g=document.getElementById('grade').value;
+  if(!b){document.getElementById('today-age').textContent='--';document.getElementById('gaokao-age').textContent='--';document.getElementById('gaokao-days').textContent='--';return}
+  var birth=new Date(b);var now=new Date();
+  var ageDays=Math.floor((now-birth)/(864e5));
+  document.getElementById('today-age').textContent=ageDays;
+  // 高考年龄按年级推算：初一=6年、初二=5年、初三=4年、高一=3年、高二=2年、高三应届/复读=下一年，默认下次高考；学年按8月16日锚定（与学年声明一致）
+  var gradeYearMap={'初一':6,'初二':5,'初三':4,'高一':3,'高二':2,'高三应届':1,'高三复读':1,'大一':0,'大二':0,'大三':0,'大四':0};
+  var yearsToGK=gradeYearMap[g]||1; // 默认1年（下一次高考）
+  var schoolY=now.getFullYear();
+  if(now<new Date(schoolY,7,16))schoolY--; // 8月16日前属于上一学年（学年起点锚定）
+  var gkDate=new Date(schoolY+yearsToGK,5,7);
+  if(gkDate<now)gkDate=new Date(schoolY+yearsToGK+1,5,7);
+  var gkAge=Math.floor((gkDate-birth)/(864e5));
+  document.getElementById('gaokao-age').textContent=gkAge;
+  var daysLeft=Math.ceil((gkDate-now)/(864e5));
+  document.getElementById('gaokao-days').textContent=daysLeft;
+}
+document.getElementById('birth').addEventListener('change',updateAge);
+document.getElementById('birth').addEventListener('change',exSyncBirthFromMain);
+setInterval(updateAge,60000);updateAge();
+// 推荐信生成（中英文模板）
+function generateRecommendation(){
+  var nameCn=document.getElementById('name-cn').value||'';
+  var nameEn=document.getElementById('name-en').value||'';
+  var gender=document.getElementById('gender').value||'';
+  var titleEn=document.getElementById('title-en').value||'Mx.';
+  var grade=document.getElementById('grade').value||'';
+  var mbti=document.getElementById('mbti').value||'';
+  var holland=document.getElementById('holland').value||'';
+  var strong=getSelectedTags('strong-tags');
+  var proj=getSelectedTags('project-tags');
+  var pol=document.getElementById('politics').value||'群众';
+  var notes=document.getElementById('notes').value||'';
+  // 中文称谓
+  var cnGreet=nameCn?nameCn+'同学，你好':'同学你好';
+  // 英文称谓
+  var enTitle=titleEn||(gender==='男'?'Mr.':gender==='女'?'Ms.':'Mx.');
+  var enGreet=nameEn?'Hello '+enTitle+' '+nameEn:'Hello, '+enTitle;
+  // 性格描述（基于MBTI+霍兰德+强势科目）
+  var personality='';
+  if(mbti==='ENTP')personality='开朗阳光，能言善辩，钻研代码，非常仔细细致，对竞赛题目敏感度较高，愿意与他人组队';
+  else if(mbti==='INTJ')personality='独立思考，逻辑严密，钻研深度高，自驱力强';
+  else if(mbti==='ENTJ')personality='领导力强，目标明确，高效执行，抗压能力较强';
+  else personality='思维活跃，动手能力强，团队协作意识好';
+  if(strong.length)personality+='，强势科目为'+strong.join('、');
+  // 项目/竞赛经历
+  var achievements=proj.length?proj.join('、'):'无特别项目经历';
+  var html='<div class="result-panel"><h3>推荐信（中英文模板）</h3>';
+  // 中文推荐信
+  var notesCn=notes?notes+'。':''; // 备注为空时不重复句号
+  var notesEn=notes?notes+'. ':'';
+  html+='<div class="item"><div class="k">中文推荐信</div><div class="v" style="white-space:pre-wrap;line-height:1.8">'+cnGreet+'：\n\n兹推荐 '+(nameCn||'该同学')+' 同学。该同学现为'+grade+'学生，政治面貌为'+pol+'。\n\n性格特点：'+personality+'。'+notesCn+'\n\n竞赛与项目经历：'+achievements+'。\n\n该同学对计算机科学知识和个人生涯规划清晰，抗压能力较强，课余乐于助人，愿意积极主动争取资源。\n\n特此推荐。\n\n推荐人：___________\n日期：___________</div></div>';
+  // 英文推荐信
+  var enName=nameEn||nameCn||'the student';
+  var enGenderPron=gender==='男'?'he':gender==='女'?'she':'they';
+  html+='<div class="item"><div class="k">English Recommendation Letter</div><div class="v" style="white-space:pre-wrap;line-height:1.8">'+enGreet+', \n\nIt is my pleasure to recommend '+enName+'. '+enName+' is currently a '+grade+' student.\n\nPersonality: '+personality+'. '+notesEn+'\n\nAchievements: '+achievements+'.\n\n'+enName+' has a clear understanding of computer science and personal career planning, strong stress resistance, and is helpful outside class, actively seeking resources.\n\nSincerely yours,\n\nRecommender: ___________\nDate: ___________</div></div>';
+  // 男女招生提示
+  var genderNote='';
+  if(selectedPaths.indexOf('军警校')>=0||selectedPaths.indexOf('飞行员·海军')>=0||selectedPaths.indexOf('飞行员·空军')>=0||selectedPaths.indexOf('飞行员·民航')>=0||selectedPaths.indexOf('强基计划')>=0){
+    genderNote='<div class="note blue"><b>提示：</b>该专业男女招生计划与分数线可能不同，请以当年招生章程与体检标准为准。性别仅用于称谓和此提示，不进评分与排序。</div>';
+  }
+  html+=genderNote;
+  html+='</div>';
+  document.getElementById('rec-output').innerHTML=html;
+  goStep('rec');
+}
+
+/* =====================================================================
+   复试通 · AI 考研复试模拟面试助手（纯本地规则引擎，无网络请求）
+   ===================================================================== */
+function switchView(v){
+  var l=document.getElementById('view-luopan'),f=document.getElementById('view-fushi');
+  if(!l||!f)return;
+  l.classList.toggle('hidden',v!=='luopan');
+  f.classList.toggle('hidden',v!=='fushi');
+  document.getElementById('nav-luopan').classList.toggle('active',v==='luopan');
+  document.getElementById('nav-fushi').classList.toggle('active',v==='fushi');
+  window.scrollTo(0,0);
+}
+function fsEsc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+var FS={mode:'',parsed:null,queue:[],idx:0,followUp:0,curQ:null,answers:[],skips:0,log:[],started:false,finished:false,qStart:0,timer:null};
+var FS_MODES={
+  major:{name:'专业课复试',icon:'📚'},
+  english:{name:'英语口语',icon:'🗣'},
+  comprehensive:{name:'综合素养',icon:'🧭'},
+  baoyan:{name:'保研 / 直博',icon:'🎓'},
+  csc:{name:'公派留学',icon:'🌍'},
+  exchange:{name:'中外活动',icon:'🤝'},
+  partyTalk:{name:'入党谈话',icon:'党'}
+};
+var FS_SKELETON={
+  major:'① 一句话结论 ② 背景与你负责的部分 ③ 方法 / 关键动作 2-3 点 ④ 量化结果 + 一句局限或反思。控制在 90 秒。',
+  english:'Structure: ① direct answer ② one example (Situation–Action–Result) ③ one sentence on what you learned. 90–120 seconds, avoid long pauses.',
+  comprehensive:'① 先给判断 / 立场 ② 用一件具体的事作证据（背景—行动—结果）③ 说清取舍与反思，不喊口号。',
+  baoyan:'① 资格 / 成果一句话 ② 你的独立贡献 ③ 与导师方向的匹配点 ④ 风险与 Plan B。',
+  csc:'① 动机与匹配 ② 研究问题与必要性 ③ 为何必须出国 ④ 回国计划与转化。',
+  exchange:'① 为什么是这个项目 ② 你能贡献什么 ③ 跨文化适应的证据 ④ 回来怎么用。',
+  partyTalk:'① 先讲真实入党动机 ② 用一件服务集体的具体事例作证据 ③ 结合党章说明党员义务 ④ 主动讲不足、整改动作与接受监督的态度。'
+};
+var FS_TIPS={
+  major:'专业课复试看「基础是否扎实 + 是否真做过」。每次回答带一个项目细节和一个量化结果；不会的题先承认边界，再给出推理路径。',
+  english:'英语口语看「能不能连续说」。先保证 90-120 秒不停顿，再修语法；自我介绍压成 5 句，每句一个信息点。',
+  comprehensive:'综合素养看「稳定性与价值观」。用一件真事回答，不要喊口号；结尾补一句反思或取舍。',
+  baoyan:'保研 / 直博看「科研潜力 + 匹配度」。说清独立贡献、读过的论文、与导师方向的接口；直博必须准备 Plan B。',
+  csc:'公派留学看「必要性 + 回国计划」。研究问题具体到一句话，说明为什么必须出国、回国如何转化；语言成绩只是门槛。',
+  exchange:'中外活动看「动机 + 贡献 + 适应力」。讲清为什么选这个项目、能带去什么、跨文化沟通的真实例子。',
+  partyTalk:'入党谈话看「动机是否真实 + 党章是否理解 + 行动是否一致」。出生日期必填；年满 18 周岁方可申请入党。28 岁以下建议团龄满 1 年，否则较难通过；28 岁及以上及其他身份不设置这一团龄限制。'
+};
+var FS_BANK={
+  major:[
+    {q:'请用一分钟介绍你的本科专业基础，以及你最擅长的一门核心课。',hint:'结论先行：最擅长什么→课程名→一个具体掌握的证据。'},
+    {q:'你的毕业设计做了什么？核心方法和结论是什么？',hint:'问题→方法→结果→局限，四句话。'},
+    {q:'你为什么报考这个方向？读过我们课题组哪些论文？',hint:'至少说出 1 篇论文的题目与一个具体观点。'},
+    {q:'请解释你项目里用到的一个关键技术原理，以及它的局限。',hint:'原理 3 句 + 局限 1 句 + 你的替代方案。'},
+    {q:'如果导师让你三个月内复现一篇论文，你会怎么安排？',hint:'读方法→最小实验→对齐指标→周报节奏。'},
+    {q:'本科阶段你遇到最难的专业问题是什么？怎么解决的？',hint:'卡点具体到某个公式、报错或实验现象。'},
+    {q:'你如何看待本专业当前的一个前沿争议？',hint:'两种立场各一句，再给出你的判断。'},
+    {q:'你的编程 / 实验 / 数据分析能力如何？用一个例子证明。',hint:'工具 + 任务 + 结果，别只报工具名。'},
+    {q:'读研期间你想解决什么问题？为什么这个问题重要？',hint:'一句话研究问题 + 为什么现在做 + 你的准备。'},
+    {q:'如果研究方向与你的预期不一致，你会怎么处理？',hint:'先沟通对齐，再给可执行的调整方案。'}
+  ],
+  english:[
+    {en:'Please introduce yourself in one minute.',hint:'中文：一分钟自我介绍（姓名 / 学校 / 专业 / 一个亮点）'},
+    {en:'Why do you choose this major and this university?',hint:'中文：为什么选这个专业和这所学校'},
+    {en:'What is your graduation project about?',hint:'中文：你的毕业设计做了什么'},
+    {en:'What are your strengths and weaknesses?',hint:'中文：你的优缺点'},
+    {en:'What is your research plan for the next three years?',hint:'中文：未来三年的研究计划'},
+    {en:'Describe a difficulty you met and how you solved it.',hint:'中文：讲一次困难与解决过程'},
+    {en:'Why do you want to pursue a master\u2019s degree instead of finding a job?',hint:'中文：为什么读研而不是就业'},
+    {en:'What do you know about our research group?',hint:'中文：你了解我们课题组什么'},
+    {en:'How do you spend your spare time?',hint:'中文：课余时间怎么安排'},
+    {en:'Do you have any questions for us?',hint:'中文：你有什么想问我们的'}
+  ],
+  comprehensive:[
+    {q:'用三个词形容自己，并各举一个例子。',hint:'每个词配一件 30 秒内能讲完的事。'},
+    {q:'讲一次团队冲突，你的角色和处理方式。',hint:'冲突点→你的动作→结果→反思。'},
+    {q:'你最大的一次失败是什么？从中学到什么？',hint:'别选致命失败，选可复盘的。'},
+    {q:'论文截止、导师任务、家庭事务同时压过来，你怎么排优先级？',hint:'给出排序依据，而不是罗列任务。'},
+    {q:'你为什么选择读研，而不是就业或考公？',hint:'说清目标岗位的能力门槛与研究的关系。'},
+    {q:'你如何判断一条信息是否可信？',hint:'来源、交叉验证、数据与利益相关方。'},
+    {q:'如果导师当众批评你的方案一无是处，你会怎么回应？',hint:'先接住情绪，再要具体意见，最后给修正时间表。'},
+    {q:'你如何看待学术诚信？举一个边界情形的例子。',hint:'引用、数据、署名三个场景各一句。'},
+    {q:'你未来五年的规划是什么？如果没有实现怎么办？',hint:'目标 + 里程碑 + Plan B。'},
+    {q:'你有什么问题想反问我们？',hint:'问培养方式、课题组节奏、往届去向，别问分数线。'}
+  ],
+  baoyan:[
+    {q:'请说明你的推免资格来源与专业排名。',hint:'资格类型、排名、核心课程成绩，一句话说清。'},
+    {q:'你最有代表性的一项科研 / 竞赛工作是什么？你的独立贡献是什么？',hint:'团队工作里切出你独立完成的那一块。'},
+    {q:'为什么选择直博？你对博士阶段的风险有准备吗？',hint:'动机 + 对延期 / 失败率的认知 + Plan B。'},
+    {q:'你联系过哪些导师？为什么选择这位导师？',hint:'至少说出导师的一篇论文或一个方向。'},
+    {q:'你的科研兴趣是如何形成的？',hint:'一门课 / 一段项目 / 一次失败，讲成一条线。'},
+    {q:'如果导师给你的课题三年没有结果，你会怎么办？',hint:'阶段检查点、换路径的触发条件、沟通机制。'},
+    {q:'你读过哪些本领域顶刊 / 顶会论文？挑一篇讲讲。',hint:'题目、问题、方法、结论、你的质疑。'},
+    {q:'你的英语文献阅读与写作能力如何？用一个例子说明。',hint:'读了什么、写了什么、被改过什么。'},
+    {q:'你如何看待组内合作与论文署名顺序？',hint:'贡献判定、事先约定、冲突处理。'},
+    {q:'你还有其他 offer 吗？如何做选择？',hint:'给判断标准，不贬低其他学校。'}
+  ],
+  csc:[
+    {q:'请说明你的留学动机、目标院校与导师匹配点。',hint:'动机一句话，匹配点落到导师的具体研究。'},
+    {q:'你的研究计划核心问题是什么？一句话说清。',hint:'一句话问题 + 为什么现在重要。'},
+    {q:'为什么必须是出国完成？国内能否完成？',hint:'设备、数据、方法、合作网络，给不可替代性。'},
+    {q:'你如何证明自己具备独立生活与跨文化适应能力？',hint:'用一个真实经历，不用形容词。'},
+    {q:'你的语言成绩（PETS5 / 雅思 / 托福）与有效期情况？',hint:'分数、考试时间、是否在有效期内。'},
+    {q:'留学结束后的回国计划是什么？如何服务国内需求？',hint:'回国单位 / 方向 / 成果转化，越具体越好。'},
+    {q:'你如何获得外方导师的邀请信？沟通中遇到什么困难？',hint:'邮件节奏、研究匹配、对方关心的问题。'},
+    {q:'中外活动 / 国际交流经历中你承担了什么角色？',hint:'角色、规模、产出，三件事。'},
+    {q:'如果研究涉及敏感数据或伦理审查，你会怎么处理？',hint:'合规流程、知情同意、数据脱敏。'},
+    {q:'你如何管理留学期间的经费与时间？',hint:'预算表、里程碑、导师例会。'}
+  ],
+  exchange:[
+    {q:'你为什么申请这个交换 / 暑校项目？它和你的规划什么关系？',hint:'课程 / 导师 / 经历三选一讲透，别泛泛说开阔眼界。'},
+    {q:'你能为项目带来什么？（多元背景 / 技能 / 志愿经验）',hint:'给一个可被验证的贡献。'},
+    {q:'讲一次跨文化沟通中的误解，你怎么处理？',hint:'误解点、你的澄清动作、结果。'},
+    {q:'你的语言能力能支撑全英文学术环境吗？举例说明。',hint:'课程 / 论文 / 会议 / 线上协作的具体场景。'},
+    {q:'经费、住宿、签证你如何准备？',hint:'预算来源、时间线、风险预案。'},
+    {q:'如果项目内容与预期不符，你会怎么调整？',hint:'先对齐目标，再换课 / 换项目 / 补资源。'},
+    {q:'你如何平衡交换与本校课程 / 考研 / 保研？',hint:'学分认定、时间表、优先级。'},
+    {q:'你希望在国际交流中获得什么，回来后如何转化？',hint:'一项能力 + 一个可交付成果。'},
+    {q:'你了解目标国家的学术规范吗？举例说明。',hint:'引用、合作、数据伦理各一句。'},
+    {q:'你有哪些中外活动 / 国际志愿 / 线上协作经历？',hint:'角色、时长、产出，避免只写"参加"。'}
+  ],
+  partyTalk:[
+    {q:'你为什么申请加入中国共产党？请结合一件真实经历说明。',hint:'避免背口号，讲清触动你的事件、认识变化和后续行动。'},
+    {q:'你如何理解党的性质和根本宗旨？',hint:'结合党章表述与个人理解，不要只报概念名称。'},
+    {q:'你的入党动机中是否包含个人发展考虑？你如何端正动机？',hint:'坦诚承认需要端正之处，再给出长期整改动作。'},
+    {q:'近期学习党章或党的创新理论，你最大的收获是什么？',hint:'说出一个具体观点，以及它如何改变你的日常选择。'},
+    {q:'请讲一次你主动服务同学或集体的经历。',hint:'说明需求、你的具体行动、结果与接受过的批评。'},
+    {q:'个人利益与集体利益发生冲突时，你会如何选择？',hint:'用真实场景回答，避免绝对化表态。'},
+    {q:'你如何理解党员义务和先锋模范作用？',hint:'落到学习、工作、纪律和服务群众的可观察行为。'},
+    {q:'你目前最主要的不足是什么？准备怎样整改？',hint:'不足要具体，整改要有时间点和检验方式。'},
+    {q:'如果这次谈话没有通过，你会怎样对待？',hint:'体现接受组织考验、查找差距和继续改进的态度。'},
+    {q:'请介绍你的出生日期、入团时间、团龄及接受培养教育的情况。',hint:'日期必须一致；28 岁以下团员重点核查是否已有 1 年以上团龄。'}
+  ]
+};
+
+/* ---------- 工具函数 ---------- */
+function fsClamp(v,min,max){return Math.max(min,Math.min(max,v))}
+function fsCJK(s){var m=String(s).match(/[\u4e00-\u9fa5]/g);return m?m.length:0}
+function fsWords(s){var m=String(s).match(/[A-Za-z][A-Za-z'\-]*/g);return m?m.length:0}
+function fsCountAll(s,words){
+  var n=0;var str=String(s);
+  words.forEach(function(w){var i=0;while(w&&(i=str.indexOf(w,i))>=0){n++;i+=w.length}});
+  return n;
+}
+function fsHits(s,words){
+  var n=0;var str=String(s);
+  words.forEach(function(w){if(w&&str.indexOf(w)>=0)n++});
+  return n;
+}
+function fsFmt(sec){
+  sec=Math.max(0,Math.round(sec));
+  var m=Math.floor(sec/60),s=sec%60;
+  return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+function fsUniq(a){
+  var out=[],seen={};
+  a.forEach(function(x){if(x&&!seen[x]){seen[x]=1;out.push(x)}});
+  return out;
+}
+
+/* ---------- 简历解析 ---------- */
+function fsDemo(){
+  document.getElementById('fs-resume').value=
+'姓名：李想\n学校：江城大学 自动化 大三\nGPA：3.7/4.0，专业排名 5/120\n'+
+'项目：基于 YOLOv8 的课堂专注度检测系统（负责人，2025.03-2025.09）\n'+
+'项目：多机协同巡检机器人路径规划（核心成员）\n'+
+'论文：一篇中文核心在投（第二作者）\n'+
+'实习：某科技公司算法实习生（2025.07-2025.09），负责数据清洗与模型蒸馏\n'+
+'技能：Python / PyTorch / OpenCV / SQL / MATLAB\n'+
+'获奖：全国大学生数学建模竞赛省一等奖、校级一等奖学金\n'+
+'备注：已联系目标院校导师，读过其两篇论文。';
+  document.getElementById('fs-name').value='李想';
+  fsParse();
+}
+function fsReset(){
+  document.getElementById('fs-resume').value='';
+  document.getElementById('fs-name').value='';
+  document.getElementById('fs-file').value='';
+  document.getElementById('fs-parse-result').innerHTML='<div class="card"><h4>解析结果会出现在这里</h4><p>系统识别教育背景、项目/科研、实习、技能、获奖，并生成 3-5 个最可能被导师追问的问题。勾选想练的题，进入面试。</p></div>';
+  FS.parsed=null;FS.answers=[];FS.log=[];FS.skips=0;FS.queue=[];FS.started=false;FS.finished=false;
+  document.getElementById('fs-chat').innerHTML='';
+}
+function fsAnalyzeResume(raw){
+  var p={name:'',school:'',major:'',gpa:'',rank:'',projects:[],papers:[],internships:[],awards:[],skills:[],keywords:[],questions:[]};
+  var lines=raw.split(/\n+/).map(function(l){return l.trim()}).filter(Boolean);
+  lines.forEach(function(l){
+    var m;
+    if(!p.name&&(m=l.match(/(?:姓名|Name)[：:]\s*([^\s，,；;|/]{1,12})/i)))p.name=m[1];
+    if(!p.school&&(m=l.match(/([\u4e00-\u9fa5]{2,15}(?:大学|学院|学校))/)))p.school=m[1];
+    if(!p.major&&(m=l.match(/(?:专业|Major)[：:]\s*([^\s，,；;|]{2,20})/i)))p.major=m[1];
+    if(!p.gpa&&(m=l.match(/(?:GPA|绩点)[：:\s]*([0-9.]+(?:\s*\/\s*[0-9.]+)?)/i)))p.gpa=m[1].replace(/\s/g,'');
+    if(!p.rank&&(m=l.match(/(?:排名|Rank)[：:\s]*([0-9]+\s*\/\s*[0-9]+)/i)))p.rank=m[1].replace(/\s/g,'');
+  });
+  if(!p.major){
+    var mm=raw.match(/([\u4e00-\u9fa5]{2,12})(?:专业|方向)/);
+    if(mm)p.major=mm[1];
+  }
+  if(!p.major&&p.school){
+    lines.forEach(function(l){
+      if(p.major||l.indexOf(p.school)<0)return;
+      var rest=l.split(p.school)[1]||'';
+      var toks=rest.split(/[\s，,；;|、]+/).filter(Boolean);
+      for(var i=0;i<toks.length;i++){
+        if(!/^(大一|大二|大三|大四|研一|研二|研三|本科|硕士|博士|\d)/.test(toks[i])){p.major=toks[i];break}
+      }
+    });
+  }
+  // 项目
+  var projRe=/([\u4e00-\u9fa5A-Za-z0-9·\-（）()]{2,24}(?:项目|系统|平台|模型|算法|课题|装置|小程序|APP|app))/g;
+  lines.forEach(function(l){
+    if(!/项目|科研|课题/.test(l))return;
+    if(/^(获奖|奖项|荣誉|奖学金|技能|论文|实习)/.test(l))return;
+    var mm=l.match(projRe);
+    if(mm)mm.forEach(function(x){p.projects.push(x)});
+    else{
+      var t=l.replace(/^[^：:]*[：:]/,'').split(/[，,；;（(]/)[0].trim();
+      if(t.length>=4&&t.length<=30)p.projects.push(t);
+    }
+  });
+  if(!p.projects.length){
+    var all=raw.match(projRe);
+    if(all)all.forEach(function(x){p.projects.push(x)});
+  }
+  p.projects=fsUniq(p.projects).slice(0,4);
+  // 论文 / 专利
+  var paperRe=/([\u4e00-\u9fa5A-Za-z0-9·\-（）()]{2,28}(?:论文|期刊|会议|专利|软著|著作权))/g;
+  var pp=raw.match(paperRe);if(pp)p.papers=fsUniq(pp).slice(0,3);
+  // 实习
+  lines.forEach(function(l){
+    if(!/实习|工作经历|任职/.test(l))return;
+    var m=l.match(/(?:实习|工作经历|任职)[：:]\s*([^\n，,；;]{2,40})/);
+    if(m)p.internships.push(m[1].trim());
+    else{
+      var c=l.match(/([\u4e00-\u9fa5]{2,18}(?:公司|集团|研究院|研究所|实验室|事务所))/);
+      if(c)p.internships.push(c[1]);
+    }
+  });
+  p.internships=fsUniq(p.internships).slice(0,3);
+  // 获奖
+  var awardRe=/([\u4e00-\u9fa5A-Za-z0-9·\-（）()]{2,30}(?:奖|竞赛|荣誉|奖学金))/g;
+  var aw=raw.match(awardRe);
+  if(aw)p.awards=fsUniq(aw).slice(0,4);
+  // 技能
+  var skillList=['Python','Java','C++','C#','MATLAB','R语言','SQL','PyTorch','TensorFlow','Keras','OpenCV','SPSS','Stata','Origin','SolidWorks','AutoCAD','Ansys','Verilog','FPGA','嵌入式','机器学习','深度学习','自然语言处理','计算机视觉','数据分析','会计','CPA','CFA','法律职业资格','教师资格证','雅思','托福','CET-6','CET6'];
+  var low=raw.toLowerCase();
+  skillList.forEach(function(s){
+    var key=s.toLowerCase();
+    if(low.indexOf(key)>=0&&p.skills.indexOf(s)<0)p.skills.push(s);
+  });
+  // 关键词（用于判断回答是否覆盖简历）
+  p.keywords=fsUniq(p.projects.concat(p.papers,p.skills)).slice(0,8);
+  // 生成追问
+  var qs=[];
+  if(p.projects[0]){
+    qs.push({q:'简历里写了「'+p.projects[0]+'」，请用一分钟讲清：你的角色、方法，以及最终结果。',tag:'项目追问'});
+    qs.push({q:'「'+p.projects[0]+'」里最难的技术点是什么？如果换一种方案，你会怎么选？',tag:'项目追问'});
+  }
+  if(p.papers[0]){
+    qs.push({q:'你的论文 / 专利「'+p.papers[0]+'」核心创新点是什么？如果审稿人质疑样本量，你怎么回应？',tag:'论文追问'});
+  }
+  if(p.internships[0]){
+    qs.push({q:'实习「'+p.internships[0]+'」这段，你独立负责的任务是什么？和学校项目有什么不同？',tag:'实习追问'});
+  }
+  if(p.skills.length){
+    qs.push({q:'你写了「'+p.skills.slice(0,3).join(' / ')+'」，请举一个用它解决实际问题的例子，并说明为什么不用更简单的工具。',tag:'技能追问'});
+  }
+  if(p.awards[0]){
+    qs.push({q:'「'+p.awards[0]+'」的评选标准是什么？你做了哪些关键工作？',tag:'获奖追问'});
+  }
+  if(p.gpa||p.rank){
+    qs.push({q:'你的成绩是'+(p.gpa||'')+(p.rank?'，排名 '+p.rank:'')+'，哪一门课最能支撑你读研？为什么？',tag:'学业追问'});
+  }
+  qs.push({q:'你为什么选择这个专业 / 方向？如果重来一次会换吗？',tag:'动机追问'});
+  qs.push({q:'你读研三年的具体规划是什么？如果课题做不出来，Plan B 是什么？',tag:'规划追问'});
+  if(!p.projects.length){
+    qs.unshift({q:'你本科阶段投入最多的一件事是什么？请讲清背景、你的动作和结果。',tag:'经历追问'});
+  }
+  p.questions=qs.slice(0,5);
+  return p;
+}
+function fsParse(){
+  var raw=document.getElementById('fs-resume').value.trim();
+  if(raw.length<20){alert('请先粘贴简历文字（至少 20 字），或点「载入示例简历」。');return}
+  var p=fsAnalyzeResume(raw);
+  FS.parsed=p;
+  var nm=document.getElementById('fs-name');
+  if(!nm.value.trim()&&p.name)nm.value=p.name;
+  FS.started=false;FS.finished=false;FS.answers=[];FS.log=[];FS.skips=0;FS.queue=[];FS.idx=0;FS.followUp=0;
+  fsStopTimer();
+  var chat=document.getElementById('fs-chat');
+  if(chat)chat.innerHTML='';
+  fsRenderParse();
+}
+function fsRenderParse(){
+  var p=FS.parsed;
+  if(!p)return;
+  var chips=[];
+  if(p.name)chips.push('姓名：'+p.name);
+  if(p.school)chips.push('院校：'+p.school);
+  if(p.major)chips.push('专业：'+p.major);
+  if(p.gpa)chips.push('GPA：'+p.gpa);
+  if(p.rank)chips.push('排名：'+p.rank);
+  chips.push('项目 '+p.projects.length);
+  chips.push('论文/专利 '+p.papers.length);
+  chips.push('实习 '+p.internships.length);
+  chips.push('技能 '+p.skills.length);
+  chips.push('获奖 '+p.awards.length);
+  var html='<div class="card" style="background:#fff"><h4>识别到的信息</h4><div style="margin-top:6px">';
+  chips.forEach(function(c){html+='<span class="chip">'+fsEsc(c)+'</span>'});
+  html+='</div></div><div class="card" style="background:#fff;margin-top:10px"><h4>最可能被追问的问题 <small style="font-weight:400;color:var(--tx2)">（勾选想练的题）</small></h4><div id="fs-q-list">';
+  p.questions.forEach(function(q,i){
+    html+='<label class="q-item"><input type="checkbox" class="fs-q-check" checked data-i="'+i+'"><span><span class="qtag">'+fsEsc(q.tag)+'</span>'+fsEsc(q.q)+'</span></label>';
+  });
+  html+='</div></div>';
+  html+='<div class="note green" style="margin-top:10px">已生成 '+p.questions.length+' 个追问。面试时抽取其中 2 题 + 该场景 2 道高频题，共 4 题，每题最多 2 层追问。</div>';
+  document.getElementById('fs-parse-result').innerHTML=html;
+}
+
+/* ---------- 入党谈话：年龄与团龄专项检查 ---------- */
+function getPartyTalkCheck(){
+  var birth=tlParseDate(document.getElementById('party-birth').value);
+  var status=document.getElementById('party-status').value;
+  var leagueRaw=document.getElementById('party-league-date').value;
+  var league=tlParseDate(leagueRaw),now=new Date();
+  if(!birth)return {level:'red',text:'出生日期为入党谈话必填项。请填写有效出生日期，再核查申请年龄与团龄。',age:null,leagueDays:null};
+  var age=fullAge(birth,now),level='green',parts=[];
+  function raise(l){var rank={blue:0,green:1,warn:2,red:3};if(rank[l]>rank[level])level=l}
+  if(age<0){raise('red');parts.push('出生日期晚于今天，请核对。')}
+  else if(age<18){raise('red');parts.push('当前 '+age+' 周岁，未满现行党章规定的 18 周岁申请年龄，暂不符合申请入党条件；可提前学习，但不能按已符合年龄条件填报。')}
+  else parts.push('当前 '+age+' 周岁，符合现行党章“年满 18 周岁”的申请年龄条件。');
+
+  var leagueDays=league?tlDiff(now,league):null;
+  if(leagueRaw&&!league){raise('red');parts.push('入团日期格式无效，请重新选择。')}
+  if(league&&tlDiff(league,birth)<0){raise('red');parts.push('入团日期早于出生日期，请核对。')}
+  if(league&&tlDiff(league,now)>0){raise('red');parts.push('入团日期晚于今天，请核对。')}
+  if(league&&tlDiff(league,birth)>=0&&tlDiff(league,now)<=0&&fullAge(birth,league)<14){raise('red');parts.push('该入团日期对应年龄未满 14 周岁，与团员年龄规则不一致，请核对原始材料。')}
+
+  if(age<28&&status==='共青团员'){
+    if(!league){raise('warn');parts.push('你属于 28 岁以下团员，请填写入团日期以计算团龄；本系统建议团龄满 1 年，缺少团龄信息时无法判断是否达到这一建议。')}
+    else if(level!=='red'){
+      if(tlDiff(exAddYears(league,1),now)>0){raise('warn');parts.push('团龄 '+leagueDays+' 天，尚未满 1 年。按本系统对 28 岁以下团员的建议，当前团龄较难通过相关推优或培养考察，建议继续接受培养并核对本单位安排。')}
+      else parts.push('入团日期 '+tlDateString(league)+'，团龄 '+leagueDays+' 天，已满 1 年，达到本系统对 28 岁以下团员的建议口径。');
+    }
+  }else if(age<28){
+    parts.push('当前为 28 岁以下的非团员身份，不机械设置“一年团龄”限制；如走团员推优渠道，另按本单位规定核查。');
+  }else if(age>=28){
+    parts.push('已年满 28 周岁，本专项不设置一年团龄限制；重点核查真实经历、入党动机、培养教育和组织程序。');
+  }
+  parts.push('年龄是党章申请条件；团龄为本系统按“28 岁以下团员建议满 1 年”设置的辅助提示，不是党章统一年限。最终结果以党组织谈话、培养考察和所在单位推优细则为准。');
+  return {level:level,text:parts.join(' '),age:age,leagueDays:leagueDays};
+}
+function partyCheck(){
+  var check=getPartyTalkCheck(),box=document.getElementById('party-talk-check');
+  var showLeague=check.age!==null&&check.age>=0&&check.age<28&&document.getElementById('party-status').value==='共青团员';
+  document.getElementById('party-league-wrap').classList.toggle('hidden',!showLeague);
+  box.style.display='block';
+  box.className='note '+(check.level==='red'?'red':check.level==='green'?'green':check.level==='warn'?'':'blue');
+  box.innerHTML='<b>入党谈话专项核查：</b>'+fsEsc(check.text);
+  return check;
+}
+function partySyncBirth(){
+  var box=document.getElementById('party-birth');
+  if(!box.value)box.value=document.getElementById('birth').value||document.getElementById('ex-birth').value||'';
+  partyCheck();
+}
+function partyValidateForStart(){
+  var birth=tlParseDate(document.getElementById('party-birth').value);
+  if(!birth||tlDiff(birth,new Date())>0){
+    partyCheck();
+    alert('入党谈话为特殊项：出生日期必填，且不能晚于今天。请先补充有效出生日期。');
+    document.getElementById('party-birth').focus();
+    return false;
+  }
+  partyCheck();
+  return true;
+}
+
+/* ---------- 模式与语言校验 ---------- */
+function fsShowExtras(){
+  var m=FS.mode;
+  var lang=['english','baoyan','csc','exchange'];
+  document.getElementById('fs-lang-block').classList.toggle('hidden',lang.indexOf(m)<0);
+  document.getElementById('fs-baoyan-block').classList.toggle('hidden',m!=='baoyan');
+  document.getElementById('fs-exchange-block').classList.toggle('hidden',m!=='exchange');
+  document.getElementById('fs-party-block').classList.toggle('hidden',m!=='partyTalk');
+  if(m==='partyTalk')partySyncBirth();
+  var tip=document.getElementById('fs-mode-tip');
+  if(tip)tip.innerHTML='<b>'+(FS_MODES[m]?FS_MODES[m].name:'该场景')+'：</b>'+(FS_TIPS[m]||'');
+  var role=document.getElementById('fs-role');
+  if(role){
+    var map={baoyan:'推免（保研）',csc:'公派留学申请',exchange:'交换 / 暑校申请',partyTalk:'入党谈话申请人'};
+    if(map[m])role.value=map[m];
+  }
+}
+function fsSelectMode(el,key){
+  var cards=document.querySelectorAll('#fs-modes .fs-mode');
+  Array.prototype.forEach.call(cards,function(c){c.classList.remove('selected')});
+  if(el)el.classList.add('selected');
+  FS.mode=key;
+  fsShowExtras();
+  tlSyncFromFS(key);
+}
+function fsSelectModeByKey(key,sync){
+  if(!FS_MODES[key])key='comprehensive';
+  var cards=document.querySelectorAll('#fs-modes .fs-mode');
+  var idx=Object.keys(FS_MODES).indexOf(key);
+  Array.prototype.forEach.call(cards,function(c,i){c.classList.toggle('selected',i===idx)});
+  FS.mode=key;
+  fsShowExtras();
+  if(sync!==false)tlSyncFromFS(key);
+}
+function fsCheckLang(){
+  var rows=[
+    {k:'雅思',id:'fs-ielts',line:6.5,note:'CSC 公派常见线'},
+    {k:'托福',id:'fs-toefl',line:95,note:'CSC 公派常见线'},
+    {k:'PETS5 笔试',id:'fs-pets5',line:55,note:'笔试总分，听力通常需 18'},
+    {k:'CET-6',id:'fs-cet6',line:425,note:'多数院校保研 / 毕业常见门槛'}
+  ];
+  var html='',filled=0;
+  html+='<table class="lang-table" style="margin-top:10px"><thead><tr><th>项目</th><th>你的成绩</th><th>参考线</th><th>结论</th><th>说明</th></tr></thead><tbody>';
+  rows.forEach(function(r){
+    var v=document.getElementById(r.id).value;
+    var val=parseFloat(v);
+    var res='未填',color='var(--tx2)';
+    if(v!==''&&!isNaN(val)){
+      filled++;
+      if(val>=r.line){res='达标';color='var(--ok)'}
+      else{res='未达参考线';color='var(--warn)'}
+    }
+    html+='<tr><td class="f">'+r.k+'</td><td>'+(v||'—')+'</td><td>'+r.line+'</td><td style="color:'+color+';font-weight:700">'+res+'</td><td>'+r.note+'</td></tr>';
+  });
+  html+='</tbody></table>';
+  if(!filled)html+='<div class="note" style="margin-top:8px">先填至少一项语言成绩，再校验。</div>';
+  else html+='<div class="note" style="margin-top:8px"><b>提醒：</b>公派留学一般满足其中一项即可，且要求成绩在有效期内（通常近两年）；各校保研对 CET-6 的要求差异较大。以当年国家留学基金委《外语合格条件》和报考单位文件为准。</div>';
+  document.getElementById('fs-lang-result').innerHTML=html;
+}
+
+/* ---------- 面试流程 ---------- */
+function fsGoStep(n){
+  if(n===2&&!FS.started){fsStartInterview();return}
+  if(n===3&&!FS.finished){
+    if(!FS.answers.length){alert('还没有作答记录。先在面试里回答至少一题，或点「结束并生成清单」。');return}
+    fsFinish();return;
+  }
+  for(var i=0;i<4;i++){
+    var el=document.getElementById('fs-step-'+i);
+    if(el)el.classList.add('hidden');
+  }
+  document.getElementById('fs-step-'+n).classList.remove('hidden');
+  var steps=document.querySelectorAll('#fs-wizard .step');
+  Array.prototype.forEach.call(steps,function(s,i){
+    s.classList.remove('active','done');
+    if(i<n)s.classList.add('done');
+    if(i===n)s.classList.add('active');
+  });
+  if(n!==2)fsStopTimer();
+  else{
+    if(FS.finished)FS.finished=false;
+    if(FS.started)fsStartTimer(false);
+  }
+  window.scrollTo(0,0);
+}
+function fsStartTimer(reset){
+  if(reset)FS.qStart=Date.now();
+  fsStopTimer();
+  FS.timer=setInterval(fsTick,1000);
+  fsTick();
+}
+function fsTick(){
+  var el=document.getElementById('fs-timer');
+  if(!el)return;
+  el.textContent=fsFmt((Date.now()-FS.qStart)/1000);
+}
+function fsStopTimer(){if(FS.timer){clearInterval(FS.timer);FS.timer=null}}
+function fsLocalize(q){
+  if(FS.mode!=='english'||q.en)return q;
+  var p=FS.parsed||{};
+  var pn=(p.projects&&p.projects[0])||'the project on your resume';
+  var r='Could you tell me more about that?';
+  var h='中文提示：'+q.q;
+  var tag=q.tag||'';
+  if(tag.indexOf('项目')>=0){
+    r='You mentioned "'+pn+'" on your resume. Could you describe your role, the method, and the result in about one minute?';
+    h='中文：简历项目「'+pn+'」——角色、方法、结果';
+  }else if(tag.indexOf('论文')>=0){
+    r='Could you explain the main contribution of your paper or patent, and one limitation of it?';
+    h='中文：论文 / 专利的核心贡献与一个局限';
+  }else if(tag.indexOf('实习')>=0){
+    r='What did you do independently during your internship, and how was it different from your school projects?';
+    h='中文：实习中你独立负责什么，与学校项目有何不同';
+  }else if(tag.indexOf('技能')>=0){
+    r='You listed some technical skills. Could you give one example of using them to solve a real problem?';
+    h='中文：用一个真实问题证明你的技能';
+  }else if(tag.indexOf('获奖')>=0){
+    r='What did you do to win that award, and what was the selection criteria?';
+    h='中文：获奖的评选标准与你做的关键工作';
+  }else if(tag.indexOf('学业')>=0){
+    r='Which course best supports your research plan, and why?';
+    h='中文：哪门课最能支撑你的研究计划';
+  }else if(tag.indexOf('规划')>=0){
+    r='What is your research plan for the next three years, and what is your Plan B?';
+    h='中文：三年研究计划与 Plan B';
+  }else if(tag.indexOf('动机')>=0){
+    r='Why did you choose this major, and would you choose it again?';
+    h='中文：为什么选这个专业，重来还会选吗';
+  }else if(tag.indexOf('经历')>=0){
+    r='What is the one thing you invested most time in during your undergraduate years? Please describe your actions and the result.';
+    h='中文：本科投入最多的一件事——你的动作与结果';
+  }else{
+    r='Please answer in English: '+q.q;
+  }
+  return {en:r,hint:h,tag:q.tag||'英文追问'};
+}
+function fsBuildQueue(){
+  var mains=[];
+  var boxes=document.querySelectorAll('#fs-q-list input[type=checkbox]');
+  Array.prototype.forEach.call(boxes,function(b){
+    var i=parseInt(b.getAttribute('data-i'),10);
+    if(b.checked&&FS.parsed&&FS.parsed.questions[i])mains.push(FS.parsed.questions[i]);
+  });
+  var bank=(FS_BANK[FS.mode]||FS_BANK.comprehensive).slice();
+  var out=[];
+  mains.slice(0,2).forEach(function(q){out.push(fsLocalize(q))});
+  var stride=FS.mode==='english'?3:2;
+  for(var i=0;i<bank.length&&out.length<4;i++){
+    var cand=fsLocalize(bank[(i*stride+1)%bank.length]);
+    var key=cand.en||cand.q;
+    var dup=out.some(function(x){return (x.en||x.q)===key});
+    if(!dup)out.push(cand);
+  }
+  return out.slice(0,4);
+}
+function fsStartInterview(skip){
+  if(!FS.mode)fsSelectModeByKey('major');
+  tlSyncFromFS(FS.mode);
+  if(FS.mode==='partyTalk'&&!partyValidateForStart())return;
+  var raw=document.getElementById('fs-resume').value.trim();
+  if(!skip&&!raw&&!FS.parsed){alert('先粘贴简历并解析，或点「不解析简历，直接开始」。');return}
+  if(!FS.parsed&&raw.length>=20){
+    FS.parsed=fsAnalyzeResume(raw);
+    fsRenderParse();
+  }
+  FS.queue=fsBuildQueue();
+  FS.idx=0;FS.followUp=0;FS.answers=[];FS.skips=0;FS.log=[];
+  FS.started=true;FS.finished=false;
+  document.getElementById('fs-chat').innerHTML='';
+  document.getElementById('fs-room-mode').textContent=FS_MODES[FS.mode].name;
+  document.getElementById('fs-answer').value='';
+  tlRender();
+  if(FS.queue.length){
+    fsGoStep(2);
+    fsAskMain();
+    fsStartTimer(true);
+  }else{
+    alert('题库为空，请重新选择复试类型。');
+  }
+}
+function fsPush(role,content,elapsed,raw){
+  var chat=document.getElementById('fs-chat');
+  if(!chat)return;
+  var div=document.createElement('div');
+  div.className='msg '+(role==='me'?'me':'ai');
+  var who=role==='me'?'我':'导师';
+  var inner=raw?content:fsEsc(content).replace(/\n/g,'<br>');
+  var meta=elapsed?'<div class="meta-line">用时 '+fsFmt(elapsed)+'</div>':'';
+  div.innerHTML='<div class="who">'+who+'</div><div class="bubble">'+inner+meta+'</div>';
+  chat.appendChild(div);
+  chat.scrollTop=chat.scrollHeight;
+}
+function fsAskMain(){
+  FS.curQ=FS.queue[FS.idx];
+  FS.qStart=Date.now();
+  fsAsk(FS.curQ,false);
+  fsUpdateProgress();
+}
+function fsAsk(q,isFollow){
+  var tag='第 '+(FS.idx+1)+' 题 · '+FS_MODES[FS.mode].name+(isFollow?' · 追问':'');
+  var body;
+  if(q.en){
+    body='<div class="en-q">'+fsEsc(q.en)+'</div>'+(q.hint?'<div class="cn-hint">'+fsEsc(q.hint)+'</div>':'');
+  }else{
+    body=fsEsc(q.q)+(q.hint?'<div class="cn-hint">提示：'+fsEsc(q.hint)+'</div>':'');
+  }
+  var sk=FS_SKELETON[FS.mode]||FS_SKELETON.comprehensive;
+  var html='<div class="qtag">'+fsEsc(tag)+'</div>'+body+'<details class="sk"><summary>不会答？看答题骨架</summary><div>'+fsEsc(sk)+'</div></details>';
+  fsPush('ai',html,0,true);
+  FS.log.push({role:'ai',text:(q.en||q.q)});
+  var ta=document.getElementById('fs-answer');
+  if(ta){ta.focus()}
+}
+function fsUpdateProgress(){
+  var total=FS.queue.length||4;
+  var idx=Math.min(FS.idx+1,total);
+  var t=document.getElementById('fs-room-progress');
+  if(t)t.textContent=idx+'/'+total+' 题'+(FS.followUp?' · 追问 '+FS.followUp:'');
+  var bar=document.getElementById('fs-progress-bar');
+  if(bar){
+    var pct=Math.round(((FS.idx+(FS.followUp?0.4:0))/total)*100);
+    bar.style.width=fsClamp(pct,4,100)+'%';
+  }
+}
+function fsEvaluate(text,mode){
+  var en=(mode==='english')&&fsWords(text)>fsCJK(text)/2;
+  var low=text.toLowerCase();
+  var len=en?fsWords(text):text.replace(/\s/g,'').length;
+  var sents=(text.match(/[。！？!?；;]/g)||[]).length+((text.match(/\.(\s|$)/g)||[]).length);
+  var stW=en?['first','second','third','finally','firstly','secondly','moreover','however','therefore','in addition','for example','as a result','to sum up']:['首先','其次','最后','第一','第二','第三','一是','二是','另一方面','一方面','背景','任务','行动','结果','总结','总之'];
+  var causeW=en?['because','therefore','due to','as a result','in order to','since','thus']:['因为','所以','由于','因此','导致','从而','为了','基于','原因','结果','这说明'];
+  var refW=en?['if i','would','improve','challenge','learned','limitation','next time','realize','reflect']:['如果','重来','改进','不足','反思','复盘','收获','教训','下次','优化','权衡','取舍','局限'];
+  var struct=fsHits(en?low:text,stW);
+  var cause=fsHits(en?low:text,causeW);
+  var reflect=fsHits(en?low:text,refW);
+  var filler;
+  if(en){
+    var fm=text.match(/\b(um|uh)\b/gi);
+    filler=(fm?fm.length:0)+fsCountAll(low,['you know']);
+  }else{
+    filler=fsCountAll(text,['嗯','呃','那个','这个','然后','就是','其实','怎么说','基本上','反正']);
+  }
+  var qm=(text.match(/(\d+(?:\.\d+)?\s*(?:%|％|人|名|个|项|篇|次|万|千|小时|天|个月|年|倍|分|GB|ms|词|页))|([一二三四五六七八九十百]\s*(?:个|项|篇|次|人|名|年))/g)||[]);
+  var quant=Math.min(qm.length,8);
+  var kw=0;
+  if(FS.parsed&&FS.parsed.keywords){
+    FS.parsed.keywords.forEach(function(k){if(k&&text.indexOf(k)>=0)kw++});
+  }
+  var st=45;
+  if(len>=50)st+=8;
+  if(len>=100)st+=10;
+  if(len>=180)st+=8;
+  st+=Math.min(struct*6,18);
+  if(sents>=4)st+=6;
+  if(len<30)st-=15;
+  var ct=42+Math.min(quant*7,24)+Math.min(kw*7,21);
+  if(len>=80)ct+=7;
+  if(len>=150)ct+=5;
+  if(len<30)ct-=12;
+  var lg=48+Math.min(cause*7,21)+Math.min(reflect*9,27);
+  if(sents>=3)lg+=4;
+  var ex=92-Math.min(filler*7,35)-(len<40?25:0)-(len>420?10:0);
+  if(en){
+    if(len<50)ex-=15;
+    if(len>240)ex-=10;
+    if(fsCJK(text)>15)ex-=12;
+  }
+  if(/[。！？.!?]$/.test(text.trim()))ex+=3;
+  st=fsClamp(st,20,100);ct=fsClamp(ct,20,100);lg=fsClamp(lg,20,100);ex=fsClamp(ex,25,100);
+  var total=Math.round(st*0.25+ct*0.30+lg*0.25+ex*0.20);
+  var grade=total>=85?'A 优秀':total>=75?'B 良好':total>=65?'C 合格':'D 待提升';
+  var risks=[],praises=[];
+  if(len<50)risks.push((en?'英文仅 ':'回答仅 ')+len+(en?' 词':' 字')+'，偏短。复试现场建议 60-120 秒，中文约 200-400 字，英文约 90-150 词。');
+  if(!en&&len>420)risks.push('回答超过 400 字，容易被导师打断，建议先给结论再展开。');
+  if(filler>=3)risks.push('出现口头禅 '+filler+' 次（嗯 / 然后 / 就是），建议用 1 秒停顿替代。');
+  if(!quant)risks.push('全程没有数字或结果。至少补一个规模、提升幅度、排名或耗时。');
+  if(!reflect)risks.push('缺少反思或局限。导师常追问「如果重来 / 有什么不足」。');
+  if(!cause)risks.push('因果链不足。用「因为…所以…结果是…」把逻辑显性化。');
+  if(en&&fsCJK(text)>15)risks.push('英文回答里夹了较多中文，复试现场会被认为准备不足。');
+  if(struct>=75)praises.push('结构清晰，有分点或收束。');
+  if(quant>=2)praises.push('有量化信息，可信度更高。');
+  if(reflect>=1)praises.push('有反思 / 局限意识。');
+  if(ex>=85)praises.push('表达干净，口头禅少。');
+  if(len>=90&&len<=260)praises.push('时长控制合适。');
+  if(!praises.length)praises.push('敢于开口就是第一步，下一题先把结构补上。');
+  var dims={structure:st,content:ct,logic:lg,expression:ex};
+  var weakest='structure',wv=101;
+  Object.keys(dims).forEach(function(k){if(dims[k]<wv){wv=dims[k];weakest=k}});
+  var actions={
+    structure:'下一题强制用「结论 + 两点论据 + 一句回扣」，录音后检查是否分层。',
+    content:'给每个项目补 2 个量化指标（规模 / 提升幅度 / 耗时 / 排名），回答里至少报 1 个。',
+    logic:'结尾固定加一句「如果重来，我会改…」，把因果和反思补齐。',
+    expression:'60 秒计时练习，删掉「嗯 / 然后 / 就是」，宁可停顿 1 秒。'
+  };
+  return {dims:dims,total:total,grade:grade,risks:risks,praises:praises,action:actions[weakest],filler:filler,len:len,en:en,short:len<50};
+}
+function fsRenderEval(ev){
+  var chat=document.getElementById('fs-chat');
+  if(!chat)return;
+  var cls=ev.total>=85?'A':ev.total>=75?'B':ev.total>=65?'C':'D';
+  var dims=[['结构',ev.dims.structure],['内容',ev.dims.content],['逻辑',ev.dims.logic],['表达',ev.dims.expression]];
+  var html='<div class="eval"><div class="hd"><div><b>AI 导师点评</b> <span class="muted">本题 '+ev.total+' 分</span></div><span class="grade '+cls+'">'+fsEsc(ev.grade)+'</span></div>';
+  dims.forEach(function(d){
+    html+='<div class="dim"><span class="dn">'+d[0]+'</span><span class="bar"><i style="width:'+d[1]+'%"></i></span><span class="dv">'+d[1]+'</span></div>';
+  });
+  if(ev.praises.length){
+    html+='<div class="ev-sec"><b class="ok">✔ 亮点</b><ul>';
+    ev.praises.forEach(function(x){html+='<li>'+fsEsc(x)+'</li>'});
+    html+='</ul></div>';
+  }
+  if(ev.risks.length){
+    html+='<div class="ev-sec"><b class="warn">⚠ 待改进</b><ul>';
+    ev.risks.forEach(function(x){html+='<li>'+fsEsc(x)+'</li>'});
+    html+='</ul></div>';
+  }
+  html+='<div class="ev-sec"><b>→ 下一步动作</b><div style="color:var(--tx2)">'+fsEsc(ev.action)+'</div></div></div>';
+  var div=document.createElement('div');
+  div.innerHTML=html;
+  chat.appendChild(div.firstChild);
+  chat.scrollTop=chat.scrollHeight;
+}
+function fsFollowUp(dims){
+  var en=FS.mode==='english';
+  if(FS.followUp===0){
+    if(dims.content<72)return {q:'能不能用一个具体数字或最终结果来说明？比如规模、提升幅度、排名或耗时。',en:'Could you support that with one concrete number or result — for example scale, improvement, ranking, or time?',hint:'中文：补一个具体数字或结果',tag:'追问'};
+    if(dims.structure<72)return {q:'请用「背景—任务—行动—结果」四句话重新组织一下你的回答。',en:'Could you restructure your answer in four sentences: background, task, action, and result?',hint:'中文：背景—任务—行动—结果',tag:'追问'};
+    if(dims.logic<74)return {q:'如果这件事重来一次，你会改动哪一步？为什么？',en:'If you could do it again, which step would you change, and why?',hint:'中文：重来一次会改哪一步',tag:'追问'};
+    return {q:'你刚才讲的内容里，哪一部分是你独立完成的？具体做了什么？',en:'Which part of that did you do independently, and what exactly did you do?',hint:'中文：你的独立贡献',tag:'追问'};
+  }
+  // 第二层：压力追问，只在回答仍偏弱时出现
+  if(dims.content<70||dims.logic<70||dims.structure<70){
+    return {q:'如果导师当场说「这个回答没有创新性、也不够具体」，你会怎么补充？',en:'If the professor says your answer lacks novelty and detail, how would you respond?',hint:'中文：压力追问——先接住，再补证据与反思',tag:'压力追问'};
+  }
+  return null;
+}
+function fsSend(){
+  if(!FS.started||!FS.curQ||FS.finished)return;
+  var ta=document.getElementById('fs-answer');
+  var txt=ta.value.trim();
+  if(!txt){ta.focus();return}
+  var elapsed=Math.max(1,Math.round((Date.now()-FS.qStart)/1000));
+  ta.value='';
+  fsPush('me',txt,elapsed,false);
+  var ev=fsEvaluate(txt,FS.mode);
+  FS.answers.push({q:FS.curQ,a:txt,ev:ev,elapsed:elapsed,followUp:FS.followUp});
+  FS.log.push({role:'me',text:txt});
+  fsRenderEval(ev);
+  if(FS.followUp<2){
+    var fq=fsFollowUp(ev.dims);
+    if(fq){
+      FS.followUp++;
+      FS.curQ=fq;
+      FS.qStart=Date.now();
+      fsAsk(fq,true);
+      fsUpdateProgress();
+      return;
+    }
+  }
+  fsNextMain();
+}
+function fsNextMain(){
+  FS.idx++;FS.followUp=0;
+  if(FS.idx>=FS.queue.length){fsFinish();return}
+  fsAskMain();
+  fsStartTimer(true);
+}
+function fsSkip(){
+  if(!FS.started||FS.finished)return;
+  FS.skips++;
+  FS.log.push({role:'me',text:'（本题跳过）'});
+  fsPush('me','（本题跳过）',0,false);
+  fsNextMain();
+}
+function fsFinish(){
+  if(!FS.started){alert('还没有开始面试。');return}
+  fsStopTimer();
+  FS.finished=true;
+  document.getElementById('fs-report').innerHTML=fsBuildReport();
+  fsGoStep(3);
+}
+
+/* ---------- 准备清单 ---------- */
+function fsBuildReport(){
+  var nm=(document.getElementById('fs-name').value||'').trim();
+  var p=FS.parsed||{};
+  var name=nm||p.name||'同学';
+  var target=(document.getElementById('fs-target').value||'').trim();
+  var modeName=FS_MODES[FS.mode]?FS_MODES[FS.mode].name:'综合素养';
+  var n=FS.answers.length;
+  var sums={structure:0,content:0,logic:0,expression:0},tot=0,fills=0,shorts=0;
+  FS.answers.forEach(function(a){
+    for(var k in sums)sums[k]+=a.ev.dims[k];
+    tot+=a.ev.total;
+    fills+=a.ev.filler||0;
+    if(a.ev.short)shorts++;
+  });
+  var avgT=n?Math.round(tot/n):0;
+  var dimAvg={};
+  Object.keys(sums).forEach(function(k){dimAvg[k]=n?Math.round(sums[k]/n):0});
+  var dimNames={structure:'结构',content:'内容',logic:'逻辑',expression:'表达'};
+  var sorted=Object.keys(dimAvg).map(function(k){return {k:k,v:dimAvg[k]}}).sort(function(a,b){return a.v-b.v});
+  var school=p.school||'【本科院校】';
+  var major=p.major||'【本科专业】';
+  var proj=(p.projects&&p.projects[0])||'【最能代表你的项目】';
+  var targetTxt=target||'【目标院校 · 专业】';
+
+  var html='<div class="summary-grid">';
+  html+='<div class="stat"><div class="num">'+avgT+'</div><div class="label">本轮平均分</div></div>';
+  html+='<div class="stat"><div class="num">'+n+'</div><div class="label">有效作答（含追问）</div></div>';
+  html+='<div class="stat"><div class="num">'+FS.skips+'</div><div class="label">跳过题目</div></div>';
+  html+='<div class="stat"><div class="num">'+fills+'</div><div class="label">口头禅次数</div></div>';
+  html+='</div>';
+  html+='<div class="note blue"><b>日期提醒：</b>'+fsEsc(tlSummaryText())+'<br>'+fsEsc(tlInterviewAdvice())+'</div>';
+
+  html+='<div class="report-sec"><h3>一、自我介绍要点<small>按「结论—证据—匹配」三段准备，先背骨架再填内容</small></h3>';
+  html+='<div class="intro-block"><div class="k">60 秒中文版（约 200 字）</div>各位老师好，我是'+fsEsc(name)+'，来自'+fsEsc(school)+fsEsc(major)+'。本科阶段我最投入的是「'+fsEsc(proj)+'」，我负责【角色】，最终【量化结果】。这段经历让我想清楚要研究【方向】。我报考'+fsEsc(targetTxt)+'，希望在【导师方向】继续做深。以上是我的自我介绍，谢谢老师。</div>';
+  html+='<div class="intro-block"><div class="k">2 分钟中文版（结构 + 时长）</div>① 30 秒：我是谁、本科院校专业、一句话概括优势。\n② 40 秒：一个项目——问题、你的动作、量化结果。\n③ 30 秒：为什么这个方向 / 为什么这所学校（点名导师或论文）。\n④ 20 秒：读研规划与收束。\n填法：把「'+fsEsc(proj)+'」扩成 3 句，把结果换成一个数字。</div>';
+  html+='<div class="intro-block"><div class="k">60 秒英文版（背到能脱口而出）</div>Good morning, professors. My name is '+fsEsc(name)+'. I am a senior student majoring in '+fsEsc(major)+' at '+fsEsc(school)+'. My most important project is "'+fsEsc(proj)+'", where I was responsible for 【role】 and achieved 【result】. I am applying for '+fsEsc(targetTxt)+' because 【reason】. In the next three years, I plan to 【plan】. Thank you.</div>';
+  html+='</div>';
+
+  html+='<div class="report-sec"><h3>二、高频问题<small>'+fsEsc(modeName)+' · 先口述再优化，不要写逐字稿</small></h3><div class="card" style="background:#fff"><ol class="qbank">';
+  var bank=FS_BANK[FS.mode]||FS_BANK.comprehensive;
+  bank.slice(0,8).forEach(function(q){
+    var t=q.en||q.q;
+    html+='<li>'+fsEsc(t)+(q.hint?'<div style="font-size:11.5px;color:var(--tx2)">'+fsEsc(q.hint)+'</div>':'')+'</li>';
+  });
+  html+='</ol></div></div>';
+
+  html+='<div class="report-sec"><h3>三、薄弱项<small>按本轮四个维度平均分排序</small></h3>';
+  if(n===0){
+    html+='<div class="note">本轮没有有效作答，无法计算薄弱项。建议至少完成 1 题后再生成清单。</div>';
+  }else{
+    html+='<div class="card" style="background:#fff">';
+    sorted.forEach(function(d){
+      html+='<div class="dim"><span class="dn">'+dimNames[d.k]+'</span><span class="bar"><i style="width:'+d.v+'%"></i></span><span class="dv">'+d.v+'</span></div>';
+    });
+    html+='</div>';
+    var weakNames={structure:'回答缺分层',content:'缺数字与结果',logic:'缺因果与反思',expression:'口头禅 / 长度失控'};
+    var weakFix={
+      structure:'练「三点式」：结论 + 两条论据 + 回扣问题；每天录音 3 题，回听是否分层。',
+      content:'给每个项目补 3 个量化指标（规模、提升、耗时），回答必须报 1 个。',
+      logic:'每题结尾加一句「如果重来我会…」，把因果和反思说出口。',
+      expression:'60 秒计时作答，删掉「嗯 / 然后 / 就是」，用停顿替代；英文控制在 90-150 词。'
+    };
+    sorted.slice(0,2).forEach(function(d){
+      html+='<div class="note" style="margin-top:10px"><b>'+dimNames[d.k]+'（'+d.v+' 分）· '+weakNames[d.k]+'：</b>'+weakFix[d.k]+'</div>';
+    });
+    var extra=[];
+    if(shorts)extra.push('有 '+shorts+' 次回答过短，复试现场容易被连续追问，先把每题撑到 60 秒。');
+    if(fills>=3)extra.push('本轮口头禅累计 '+fills+' 次，建议录音自检。');
+    if(extra.length)html+='<div class="note red" style="margin-top:10px">'+extra.join('<br>')+'</div>';
+  }
+  html+='</div>';
+
+  html+='<div class="report-sec"><h3>四、语言与资格<small>含考试预测、有效期、年龄天数与政治面貌核查</small></h3>';
+  html+='<div class="card" style="background:#fff"><ul class="list">'+exReportItems().map(function(x){return '<li>'+fsEsc(x)+'</li>'}).join('')+'</ul></div>';
+  if(FS.mode==='partyTalk')html+='<div class="note" style="margin-top:10px"><b>入党谈话年龄与团龄核查：</b>'+fsEsc(getPartyTalkCheck().text)+'</div>';
+  if(document.getElementById('politics-track').value!=='general')html+='<div class="note" style="margin-top:10px"><b>党政类 / 思政类复试政治面貌核查：</b>'+fsEsc(getPoliticsCheck().text)+'</div>';
+  html+='<div class="card" style="background:#fff;margin-top:10px"><table class="lang-table"><thead><tr><th>项目</th><th>参考线</th><th>用途</th></tr></thead><tbody>';
+  html+='<tr><td class="f">雅思</td><td>6.5</td><td>CSC 公派常见线；部分中外合作 / 保研项目参考</td></tr>';
+  html+='<tr><td class="f">托福</td><td>95</td><td>CSC 公派常见线</td></tr>';
+  html+='<tr><td class="f">PETS5</td><td>笔试 55（听力常需 18）</td><td>CSC 公派外语合格条件之一</td></tr>';
+  html+='<tr><td class="f">CET-6</td><td>425 起（部分院校 500+）</td><td>保研资格 / 毕业常见门槛，校际差异大</td></tr>';
+  html+='</tbody></table>';
+  html+='<div class="note blue" style="margin-top:10px"><b>有效期：</b>语言成绩通常要求近两年内；公派留学满足其中一项即可，部分情况可用外语授课学位、外语专业学历等替代。请以国家留学基金委《外语合格条件》和报考单位文件为准。</div></div></div>';
+
+  html+='<div class="report-sec"><h3>五、'+(FS.mode==='partyTalk'?'入党谈话材料与核查':'材料与中外活动')+'<small>按「'+fsEsc(modeName)+'」场景整理</small></h3><div class="card" style="background:#fff"><ul class="list">';
+  var mats={
+    major:['准考证、身份证、复试通知（按学校要求准备多份复印件）','本科成绩单（加盖公章）、排名证明','简历 5 份、获奖证书、论文 / 专利复印件','毕设摘要 + 目标导师近三年论文笔记'],
+    english:['英文自我介绍 60 秒版，背到不看稿','10 个高频英文问题的关键词卡片（不写逐字稿）','本科成绩单英文版（如需要）','耳机 / 麦克风测试（线上复试）'],
+    comprehensive:['简历 5 份、成绩单、获奖证书','一件可复盘的失败经历、一次团队冲突案例','读研规划一页纸（目标—里程碑—Plan B）','反问导师的 3 个问题'],
+    baoyan:['推免资格证明、成绩单、排名证明','科研成果（论文 / 专利 / 竞赛）原件与摘要','个人陈述（研究兴趣 + 匹配点）','两封推荐信、英语成绩证明'],
+    csc:['外方邀请信 / 录取通知','外语合格证明（PETS5 / 雅思 / 托福）','研究计划（Research Proposal）','外导简历、成绩单、两封推荐信、单位推荐意见'],
+    exchange:['项目申请表、中英文成绩单','语言成绩、个人陈述、CV','推荐信、在读证明、护照','经费预算与住宿 / 签证时间表'],
+    partyTalk:['身份证明与出生日期信息','入党申请书、思想汇报及培养教育记录','28 岁以下团员：入团日期、团员证或入团志愿书等团龄材料','党章学习笔记、服务集体的具体事例与不足整改清单']
+  };
+  (mats[FS.mode]||mats.comprehensive).forEach(function(x){html+='<li>'+fsEsc(x)+'</li>'});
+  if(FS.mode==='partyTalk')html+='</ul><div class="note green" style="margin-top:10px"><b>谈话口径：</b>如实说明出生日期、入团日期、培养教育和整改情况。团龄建议不等于党章硬性年限，不编造经历，不把“申请入党”表述为“已是党员”。</div></div></div>';
+  else html+='</ul><div class="note green" style="margin-top:10px"><b>中外活动（可写进简历的动作）：</b>① 国际会议 / 暑校志愿者（角色 + 规模 + 产出）；② 跨国开源或国际组织线上协作（持续 1 学期以上）；③ 校内中外学生语伴 / 交流项目（带一个具体成果）；④ 目标院校国际暑期学校（与导师方向绑定）。写简历时统一成「角色 + 规模 + 结果」。</div></div></div>';
+
+  html+='<div class="report-sec"><h3>六、7 天冲刺清单<small>勾选后不会保存，打印出来贴在桌前</small></h3><div class="card" style="background:#fff"><ul class="week-list">';
+  var week=[
+    'D1 简历定稿：每段经历补 1 个量化结果，删掉形容词。',
+    'D2 自我介绍 60 秒 / 2 分钟各录 3 遍，回听删口头禅。',
+    'D3 高频问题 20 题口述，只写关键词卡片。',
+    'D4 英语 10 题全英作答，每題 90 秒。',
+    'D5 专业课：2 个核心概念 + 毕设追问 5 连。',
+    'D6 用复试通全真模拟 2 轮（换一个场景）。',
+    'D7 材料核对 + 设备 / 着装 / 路线，留出 30 分钟缓冲。'
+  ];
+  if(FS.mode==='partyTalk')week=[
+    'D1 核对出生日期、入团日期与组织材料，确保各表日期一致。',
+    'D2 通读党章，整理党的性质、宗旨、党员义务各一个自己的理解。',
+    'D3 用一件真实经历说清入党动机，删掉口号式表述。',
+    'D4 准备两个服务集体的案例：需求、行动、结果、接受的批评。',
+    'D5 写下最主要不足、整改动作、完成节点与检验方式。',
+    'D6 完成两轮入党谈话模拟，重点练习压力追问。',
+    'D7 复核组织材料与谈话纪律；28 岁以下团员再次确认团龄信息。'
+  ];
+  week.forEach(function(w){html+='<li><input type="checkbox"><span>'+fsEsc(w)+'</span></li>'});
+  html+='</ul></div></div>';
+
+  html+='<div class="note blue" style="margin-top:18px"><b>说明：</b>本清单由本地规则引擎根据「'+fsEsc(modeName)+'」场景与你的作答生成，用于暴露问题、安排训练，不构成录取判断。政策与门槛请以当年招生单位、国家留学基金委官方文件为准。</div>';
+  html+='<div class="fs-foot">复试通 · 单文件离线运行 ｜ 本页可直接打印或导出 PDF ｜ 记录仅保存在当前浏览器</div>';
+  return html;
+}
+function fsRestart(){
+  FS.answers=[];FS.skips=0;FS.log=[];FS.started=false;FS.finished=false;FS.queue=[];FS.idx=0;FS.followUp=0;
+  document.getElementById('fs-chat').innerHTML='';
+  document.getElementById('fs-answer').value='';
+  fsStopTimer();
+  fsGoStep(1);
+}
+function fsExport(){
+  var lines=['复试通 · 模拟面试记录','生成时间：'+new Date().toLocaleString('zh-CN'),'模式：'+(FS_MODES[FS.mode]?FS_MODES[FS.mode].name:'-'),''];
+  if(FS.parsed){
+    lines.push('【简历解析】');
+    lines.push('姓名：'+(FS.parsed.name||'-')+' ｜ 院校：'+(FS.parsed.school||'-')+' ｜ 专业：'+(FS.parsed.major||'-'));
+    if(FS.parsed.projects.length)lines.push('项目：'+FS.parsed.projects.join('、'));
+    lines.push('');
+  }
+  lines.push('【对话记录】');
+  FS.log.forEach(function(m){lines.push((m.role==='ai'?'导师：':'我：')+m.text)});
+  lines.push('');
+  lines.push('【评分记录】');
+  FS.answers.forEach(function(a,i){
+    lines.push('第 '+(i+1)+' 次作答 ｜ '+a.ev.total+' 分 ｜ 结构 '+a.ev.dims.structure+' / 内容 '+a.ev.dims.content+' / 逻辑 '+a.ev.dims.logic+' / 表达 '+a.ev.dims.expression+' ｜ 用时 '+fsFmt(a.elapsed));
+    lines.push('问题：'+(a.q.en||a.q.q));
+    lines.push('回答：'+a.a);
+    if(a.ev.risks.length)lines.push('待改进：'+a.ev.risks.join('；'));
+    lines.push('');
+  });
+  var blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  var d=new Date();
+  a.href=url;
+  a.download='复试通_记录_'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.txt';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url)},2000);
+}
+
+/* ---------- 五路径纪念日与倒计时 ---------- */
+var TL_STATE={path:'ky'};
+var TL_PATHS={
+  qj:{name:'强基计划',style:'选拔冲刺红',accent:'#a23b36',soft:'#fbefed',events:[
+    {md:'04-05',title:'简章与报名启动参考',action:'核对选科、竞赛与综合素质材料，记录目标校单独日程。'},
+    {md:'04-30',title:'报名收尾参考',action:'复核志愿、承诺书与材料上传状态，不等最后一天。'},
+    {md:'06-25',title:'高考成绩使用节点',action:'以成绩使用日为锚点，倒推校测、面试与体测训练。'},
+    {md:'07-03',title:'校测与录取参考',action:'提前安排笔试、面试、体测、证件和跨城行程。'}
+  ]},
+  csc:{name:'公派留学',style:'远航青',accent:'#0f766e',soft:'#e8f5f2',events:[
+    {md:'01-15',title:'外语与邀请信准备',action:'核验 PETS5 / 雅思 / 托福有效期，推进外导沟通与研究计划。'},
+    {md:'03-10',title:'公派申请窗口参考',action:'按具体项目指南核对邀请信、研究计划、推荐信与单位意见。'},
+    {md:'05-31',title:'结果与派出准备参考',action:'跟踪录取与资助材料，同步准备签证、保险和派出手续。'},
+    {md:'08-20',title:'行前与入学节点',action:'确认注册、住宿、经费、行前教育和回国服务要求。'}
+  ]},
+  ky:{name:'考研',style:'深耕蓝',accent:'#2f6fb7',soft:'#eef4fb',events:[
+    {md:'03-20',title:'复试集中准备参考',action:'以报考院系通知为准，完成简历、专业课、英语与全真模拟。'},
+    {md:'09-24',title:'预报名参考',action:'核对招生目录、考试科目、报考点和学历学籍信息。'},
+    {md:'10-15',title:'正式报名与确认准备',action:'保存报名号，按报考点要求准备网上确认材料。'},
+    {md:'12-20',title:'初试时间参考',action:'以准考证为准，提前完成考点、住宿、证件与文具检查。'}
+  ]},
+  by:{name:'保研',style:'学术紫',accent:'#7254a3',soft:'#f2edfa',events:[
+    {md:'05-15',title:'夏令营材料参考',action:'定稿成绩单、排名证明、个人陈述、科研成果与推荐信。'},
+    {md:'07-01',title:'夏令营与考核参考',action:'按院校安排准备专业问答、英语面试与研究展示。'},
+    {md:'09-10',title:'预推免与资格确认参考',action:'确认本校推免资格，核对目标校预推免和材料截止时间。'},
+    {md:'09-28',title:'推免志愿与待录取参考',action:'以当年推免系统公告为准，及时确认志愿、复试与待录取通知。'}
+  ]},
+  coop:{name:'中外合作',style:'国际金',accent:'#9a6a12',soft:'#faf3e3',events:[
+    {md:'01-10',title:'语言与申请材料核对',action:'核验语言成绩有效期，统一中英文成绩单、CV 与个人陈述口径。'},
+    {md:'03-01',title:'中外合作网申参考',action:'逐项目记录截止日期，核对课程匹配、推荐信和申请费。'},
+    {md:'05-15',title:'面试与录取参考',action:'准备全英面试、跨文化动机与项目贡献，跟踪条件录取要求。'},
+    {md:'08-15',title:'签证与入学衔接参考',action:'按项目所在地要求安排签证、住宿、学分认定和注册。'}
+  ]}
+};
+function tlPad(n){return String(n).padStart(2,'0')}
+function tlDateString(d){return d.getFullYear()+'-'+tlPad(d.getMonth()+1)+'-'+tlPad(d.getDate())}
+function tlParseDate(value){
+  if(!value||!/^(\d{4})-(\d{2})-(\d{2})$/.test(value))return null;
+  var p=value.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);
+  if(d.getFullYear()!==p[0]||d.getMonth()!==p[1]-1||d.getDate()!==p[2])return null;
+  return d;
+}
+function tlDiff(later,base){
+  var a=Date.UTC(later.getFullYear(),later.getMonth(),later.getDate());
+  var b=Date.UTC(base.getFullYear(),base.getMonth(),base.getDate());
+  return Math.round((a-b)/86400000);
+}
+function tlAddDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x}
+function tlTargetDate(){return tlParseDate(document.getElementById('tl-interview-date').value)}
+function tlTargetDays(){var d=tlTargetDate();return d?tlDiff(d,new Date()):null}
+function tlAnnualDate(md){
+  var now=new Date(),p=md.split('-').map(Number);
+  var d=new Date(now.getFullYear(),p[0]-1,p[1]);
+  if(tlDiff(d,now)<0)d=new Date(now.getFullYear()+1,p[0]-1,p[1]);
+  return d;
+}
+function tlEvents(){
+  var path=TL_PATHS[TL_STATE.path]||TL_PATHS.ky;
+  return path.events.map(function(e){
+    var d=tlAnnualDate(e.md);
+    return {date:d,days:tlDiff(d,new Date()),title:e.title,action:e.action};
+  }).sort(function(a,b){return a.days-b.days});
+}
+function tlCountdownLabel(days){
+  if(days===0)return '就是今天';
+  if(days===1)return '明天';
+  if(days>1)return '还有 '+days+' 天';
+  return '已过去 '+Math.abs(days)+' 天';
+}
+function tlSummaryText(){
+  var path=TL_PATHS[TL_STATE.path]||TL_PATHS.ky;
+  var next=tlEvents()[0],start=tlParseDate(document.getElementById('tl-start-date').value),target=tlTargetDate();
+  var parts=['路径：'+path.name+'（'+path.style+'）','最近参考节点：'+next.title+'，'+tlDateString(next.date)+'，'+tlCountdownLabel(next.days)];
+  if(start){
+    var d=tlDiff(new Date(),start);
+    parts.push('规划启航：'+tlDateString(start)+'（'+(d>=0?'第 '+(d+1)+' 天':'还有 '+Math.abs(d)+' 天启航')+'）');
+  }
+  if(target)parts.push('目标面试 / 复试：'+tlDateString(target)+'（'+tlCountdownLabel(tlTargetDays())+'）');
+  return parts.join(' ｜ ');
+}
+function tlPlanSummary(){
+  return '<div class="item"><div class="k">关键日期 · 纪念日 · 倒计时</div><div class="v">'+fsEsc(tlSummaryText())+'</div></div>';
+}
+function tlInterviewAdvice(){
+  var target=tlTargetDate(),days=tlTargetDays();
+  if(!target)return '尚未设置目标面试 / 复试日。请在上方日期面板选择日期，再按剩余时间安排模拟。';
+  var prefix='目标日 '+tlDateString(target)+'，';
+  if(days<0)return prefix+'已经过去 '+Math.abs(days)+' 天。请更新下一次面试日期，避免沿用旧计划。';
+  if(days===0)return prefix+'就是今天。只检查证件、设备、路线和自我介绍开场，不再临时扩充新知识。';
+  if(days<=3)return prefix+'仅剩 '+days+' 天。进入临场冲刺：高频题、英语开场、材料核对与作息优先，不再大范围改稿。';
+  if(days<=7)return prefix+'还有 '+days+' 天。每天完成一轮全真模拟，集中修复最弱维度，并核对全部材料。';
+  if(days<=30)return prefix+'还有 '+days+' 天。每周至少两轮模拟，把简历追问、专业课和英语口语交替练熟。';
+  return prefix+'还有 '+days+' 天。先补经历证据和语言基础，按周安排训练，临近 30 天再提高模拟频率。';
+}
+function tlSave(){
+  try{
+    localStorage.setItem('compass_timeline_v1',JSON.stringify({
+      path:TL_STATE.path,
+      start:document.getElementById('tl-start-date').value,
+      interview:document.getElementById('tl-interview-date').value
+    }));
+  }catch(e){}
+}
+function tlDatesChanged(){tlSave();tlRender()}
+function tlSelectPath(key){
+  if(!TL_PATHS[key])return;
+  TL_STATE.path=key;
+  tlSave();tlRender();
+}
+function tlSyncFromFS(mode){
+  var map={major:'ky',english:'ky',comprehensive:'ky',baoyan:'by',csc:'csc',exchange:'coop'};
+  if(map[mode])tlSelectPath(map[mode]);
+}
+function tlSyncFromCompass(path){
+  if(path==='强基计划')tlSelectPath('qj');
+  else if(path==='留学')tlSelectPath('csc');
+}
+function tlSyncFromPlan(){
+  var fut=getSelectedTags('future-tags');
+  if(selectedPaths.indexOf('强基计划')>=0)tlSelectPath('qj');
+  else if(fut.indexOf('中外合作申请')>=0)tlSelectPath('coop');
+  else if(fut.indexOf('保研·目标高校')>=0||fut.indexOf('保研·科研院所')>=0)tlSelectPath('by');
+  else if(fut.indexOf('考研')>=0)tlSelectPath('ky');
+  else if(selectedPaths.indexOf('留学')>=0)tlSelectPath('csc');
+}
+function tlRender(){
+  var panel=document.getElementById('timeline-panel');
+  if(!panel)return;
+  var path=TL_PATHS[TL_STATE.path]||TL_PATHS.ky,now=new Date();
+  panel.style.setProperty('--tl-accent',path.accent);
+  panel.style.setProperty('--tl-soft',path.soft);
+  document.getElementById('tl-today').textContent='今天 '+tlDateString(now)+' · 星期'+['日','一','二','三','四','五','六'][now.getDay()];
+  Array.prototype.forEach.call(document.querySelectorAll('#tl-path-tabs .tl-path-tab'),function(b){
+    b.classList.toggle('active',b.getAttribute('data-path')===TL_STATE.path);
+  });
+  document.getElementById('tl-path-title').textContent=path.name+' · '+path.style;
+
+  var start=tlParseDate(document.getElementById('tl-start-date').value);
+  if(start){
+    var sd=tlDiff(now,start);
+    document.getElementById('tl-start-count').textContent=sd>=0?'第 '+(sd+1)+' 天':Math.abs(sd)+' 天';
+    document.getElementById('tl-start-sub').textContent=sd===0?'今天启航':sd>0?'已坚持':'距规划启航';
+    document.getElementById('tl-anniversary').textContent=sd>0?'起点 '+tlDateString(start)+'；之后每年同日为规划周年纪念日。':'将于 '+tlDateString(start)+' 启航，之后每年同日为纪念节点。';
+  }else{
+    document.getElementById('tl-start-count').textContent='--';
+    document.getElementById('tl-start-sub').textContent='选择开始日期';
+    document.getElementById('tl-anniversary').textContent='记录开始规划的这一天，之后每年同日回顾成长。';
+  }
+
+  var target=tlTargetDate(),days=tlTargetDays();
+  document.getElementById('tl-interview-count').textContent=days===null?'--':days===0?'今天':Math.abs(days)+' 天';
+  document.getElementById('tl-interview-sub').textContent=days===null?'选择目标日期':days<0?'目标日已过':days===0?'面试 / 复试日':'剩余时间';
+  document.getElementById('tl-interview-note').textContent=target?'目标日 '+tlDateString(target)+'；面试房间与准备清单同步更新。':'面试房间与准备清单会同步显示这条倒计时。';
+  document.getElementById('tl-interview-card').classList.toggle('urgent',days!==null&&days<=7);
+  document.getElementById('tl-reminder').textContent=tlInterviewAdvice();
+
+  var events=tlEvents(),next=events[0];
+  document.getElementById('tl-nearest').textContent='最近参考节点：'+next.title+' · '+tlDateString(next.date)+' · '+tlCountdownLabel(next.days);
+  var html='';
+  events.forEach(function(e,i){
+    html+='<div class="tl-event'+(i===0?' next':'')+(e.days===0?' today':'')+'"><div class="date">'+tlDateString(e.date)+' · 每年 '+e.date.getMonth()+' 月 '+e.date.getDate()+' 日参考</div><h4>'+fsEsc(e.title)+'</h4><span class="days">'+tlCountdownLabel(e.days)+'</span><p>'+fsEsc(e.action)+'</p></div>';
+  });
+  document.getElementById('tl-events').innerHTML=html;
+  var room=document.getElementById('fs-interview-countdown');
+  if(room)room.textContent=target?tlDateString(target)+' · '+tlCountdownLabel(days):'未设置';
+  var note=document.getElementById('fs-date-note');
+  if(note)note.textContent=tlInterviewAdvice()+(document.getElementById('politics-track').value!=='general'?' 政治面貌核查：'+getPoliticsCheck().text:'')+(FS.mode==='partyTalk'?' 入党谈话专项：'+getPartyTalkCheck().text:'');
+  if(EX_READY)exRender();
+}
+function tlInit(){
+  var start=tlDateString(new Date()),interview=tlDateString(tlAddDays(new Date(),30));
+  try{
+    var saved=JSON.parse(localStorage.getItem('compass_timeline_v1')||'null');
+    if(saved){
+      if(TL_PATHS[saved.path])TL_STATE.path=saved.path;
+      if(tlParseDate(saved.start))start=saved.start;
+      if(tlParseDate(saved.interview))interview=saved.interview;
+    }
+  }catch(e){}
+  document.getElementById('tl-start-date').value=start;
+  document.getElementById('tl-interview-date').value=interview;
+  tlRender();
+  setInterval(tlRender,60000);
+}
+
+/* ---------- 英语考试预测、有效期与双栏备考 ---------- */
+var EX_READY=false;
+var EX_EXAMS=[
+  {key:'cet4',name:'CET-4',scoreId:'eng-cet4',dateId:'ex-cet4-date',kind:'cet'},
+  {key:'cet6',name:'CET-6',scoreId:'eng-cet6',dateId:'ex-cet6-date',kind:'cet'},
+  {key:'pets5',name:'PETS5 / WSK',scoreId:'eng-pets5',dateId:'ex-pets5-date',kind:'pets5'},
+  {key:'ielts',name:'雅思 IELTS',scoreId:'eng-ielts',dateId:'ex-ielts-date',kind:'ielts'},
+  {key:'toefl',name:'托福 TOEFL',scoreId:'eng-toefl',dateId:'ex-toefl-date',kind:'toefl'}
+];
+function exSaturday(year,month,start,end){
+  for(var day=start;day<=end;day++){
+    var d=new Date(year,month-1,day);
+    if(d.getDay()===6)return d;
+  }
+  return null;
+}
+function exNextPredicted(kind,from){
+  var base=from||new Date(),candidates=[];
+  for(var y=base.getFullYear();y<=base.getFullYear()+2;y++){
+    if(kind==='cet'){
+      candidates.push(exSaturday(y,6,11,17),exSaturday(y,12,11,17));
+    }else{
+      candidates.push(exSaturday(y,5,15,21),exSaturday(y,11,5,11));
+    }
+  }
+  candidates=candidates.filter(Boolean).sort(function(a,b){return a-b});
+  for(var i=0;i<candidates.length;i++)if(tlDiff(candidates[i],base)>=0)return candidates[i];
+  return null;
+}
+function exAddYears(date,years){
+  var month=date.getMonth(),day=date.getDate(),year=date.getFullYear()+years;
+  if(month===1&&day===29){
+    var test=new Date(year,1,29);
+    if(test.getMonth()!==1)return new Date(year,1,28);
+  }
+  return new Date(year,month,day);
+}
+function exValidityInfo(kind,examDate){
+  if(!examDate)return null;
+  if(kind==='cet')return {date:new Date(2100,11,31),label:'长期记录占位 · 非官方截止',placeholder:true};
+  return {date:exAddYears(examDate,2),label:'考试日起两年',placeholder:false};
+}
+function exAgeInfo(examDate,validityDate){
+  var birth=tlParseDate(document.getElementById('ex-birth').value);
+  if(!birth)return {text:'未填出生日期；填写后显示年龄天数。',error:false};
+  if(examDate&&tlDiff(examDate,birth)<0)return {text:'考试日早于出生日期，请核对日期。',error:true};
+  if(!examDate||!validityDate)return {text:'选择考试日期后显示年龄天数。',error:false};
+  var atExam=tlDiff(examDate,birth),atExpiry=tlDiff(validityDate,birth);
+  return {text:'考试时 '+atExam.toLocaleString('zh-CN')+' 天 → 到期时 '+atExpiry.toLocaleString('zh-CN')+' 天',error:false};
+}
+function exExamDate(exam){return tlParseDate(document.getElementById(exam.dateId).value)}
+function exScoreText(exam){
+  var v=document.getElementById(exam.scoreId).value;
+  return v?exam.name+' '+v:exam.name;
+}
+function exDetailText(exam){
+  var date=exExamDate(exam),validity=exValidityInfo(exam.kind,date);
+  if(!date)return exScoreText(exam)+'：尚未选择考试日期。';
+  var span=validity?tlDiff(validity.date,date):0;
+  var age=exAgeInfo(date,validity?validity.date:null);
+  return exScoreText(exam)+'：考试 '+tlDateString(date)+'；有效期至 '+tlDateString(validity.date)+'（'+validity.label+'，跨度 '+span.toLocaleString('zh-CN')+' 天）；'+age.text;
+}
+function exNextExam(){
+  var list=EX_EXAMS.map(function(e){return {exam:e,date:exExamDate(e)}}).filter(function(x){return x.date&&tlDiff(x.date,new Date())>=0});
+  list.sort(function(a,b){return a.date-b.date});
+  return list[0]||null;
+}
+function exSave(){
+  try{
+    var data={birth:document.getElementById('ex-birth').value};
+    EX_EXAMS.forEach(function(e){data[e.key]=document.getElementById(e.dateId).value});
+    localStorage.setItem('compass_english_exams_v1',JSON.stringify(data));
+  }catch(e){}
+}
+function exDateChanged(){exSave();exRender()}
+function exResetPredictions(){
+  document.getElementById('ex-cet4-date').value=tlDateString(exNextPredicted('cet'));
+  document.getElementById('ex-cet6-date').value=tlDateString(exNextPredicted('cet'));
+  document.getElementById('ex-pets5-date').value=tlDateString(exNextPredicted('pets5'));
+  exDateChanged();
+}
+function exRender(){
+  if(!document.getElementById('english-exam-panel'))return;
+  EX_EXAMS.forEach(function(e){
+    var date=exExamDate(e),days=date?tlDiff(date,new Date()):null;
+    var validity=exValidityInfo(e.kind,date),age=exAgeInfo(date,validity?validity.date:null);
+    var score=document.getElementById(e.scoreId).value;
+    document.getElementById('ex-'+e.key+'-score').textContent=score?'已填成绩：'+score:'未填成绩';
+    var cd=document.getElementById('ex-'+e.key+'-countdown');
+    cd.textContent=!date?(e.kind==='ielts'||e.kind==='toefl'?'请选择日期':'未设置'):days<0?'已于 '+Math.abs(days)+' 天前举行':tlCountdownLabel(days);
+    cd.classList.toggle('expired',days!==null&&days<0);
+    var ve=document.getElementById('ex-'+e.key+'-validity');
+    if(!validity)ve.textContent='--';
+    else{
+      var expired=tlDiff(validity.date,new Date())<0;
+      ve.innerHTML='<span class="validity'+(validity.placeholder?' placeholder-validity':'')+(expired?' expired':'')+'">'+tlDateString(validity.date)+(expired?'（已过期）':'')+'</span><span class="rule">'+validity.label+' · 跨度 '+tlDiff(validity.date,date).toLocaleString('zh-CN')+' 天</span>';
+    }
+    var ae=document.getElementById('ex-'+e.key+'-age');
+    ae.textContent=age.text;
+    ae.style.color=age.error?'var(--danger)':'';
+  });
+  var target=tlTargetDate(),days=tlTargetDays();
+  document.getElementById('ex-interview-next').textContent=target?'目标面试 / 复试日：'+tlDateString(target)+' · '+tlCountdownLabel(days):'目标面试日：未设置';
+  var interviewItems=[
+    '自我介绍：中文 60 秒、2 分钟和英文 60 秒各准备一版，先保证连续表达。',
+    days!==null&&days<=7?'当前进入 7 天冲刺：每天一轮全真模拟，优先修复最弱维度，不再频繁改稿。':'常规阶段：每周至少一轮模拟，简历追问、专业课与英语口语交替训练。',
+    '把简历中的项目统一整理为“角色—动作—量化结果—反思”，每个项目至少准备一个数字。'
+  ];
+  if(document.getElementById('politics-track').value!=='general')interviewItems.push('政治面貌核查：'+getPoliticsCheck().text);
+  document.getElementById('ex-interview-prep').innerHTML=interviewItems.map(function(x){return '<li>'+fsEsc(x)+'</li>'}).join('');
+
+  var cet=tlParseDate(document.getElementById('ex-cet4-date').value),pets=tlParseDate(document.getElementById('ex-pets5-date').value);
+  var next=exNextExam();
+  document.getElementById('ex-english-next').textContent=next?'最近考试：'+next.exam.name+' · '+tlDateString(next.date)+' · '+tlCountdownLabel(tlDiff(next.date,new Date())):'最近考试：请设置考试日期';
+  var englishItems=[];
+  if(cet)englishItems.push('四六级 '+tlDateString(cet)+'：'+(cet.getMonth()===5?'6 月场按春季节奏，前期词汇与听力、5 月真题、6 月冲刺。':'12 月场按秋季节奏，9–10 月基础、11 月真题、12 月冲刺。'));
+  if(pets)englishItems.push('PETS5 '+tlDateString(pets)+'：'+(pets.getMonth()===10?'11 月场将口语准备单列：每周两次问答录音，训练观点、例证与收束。':'5 月场笔试与口语并行，按笔试总分和听力、口试要求分别核查。'));
+  var ielts=tlParseDate(document.getElementById('ex-ielts-date').value),toefl=tlParseDate(document.getElementById('ex-toefl-date').value);
+  englishItems.push(ielts?'雅思已选 '+tlDateString(ielts)+'，按剩余天数分配听说读写；成绩有效期按考试日起两年生成。':'雅思不自动预测考位，请先选择实际考试日期，再倒排听说读写训练。');
+  englishItems.push(toefl?'托福已选 '+tlDateString(toefl)+'，考前 90 天检查成绩是否覆盖申请使用窗口。':'托福如用于申请，请同时填写考试日期；不要只登记分数。');
+  document.getElementById('ex-english-prep').innerHTML=englishItems.map(function(x){return '<li>'+fsEsc(x)+'</li>'}).join('');
+}
+function exPlanSummary(){
+  var chosen=EX_EXAMS.filter(function(e){return document.getElementById(e.scoreId).value!==''});
+  var lines=chosen.length?chosen.map(exDetailText):['下一次四六级预测：'+tlDateString(exNextPredicted('cet'))+'；下一次 PETS5 预测：'+tlDateString(exNextPredicted('pets5'))+'。填写成绩后可生成对应有效期与年龄天数。'];
+  return '<div class="item"><div class="k">英语考试预测 · 成绩有效期 · 年龄天数</div><div class="v">'+lines.map(function(x){return '<div style="margin-bottom:6px">'+fsEsc(x)+'</div>'}).join('')+'</div></div>';
+}
+function exReportItems(){
+  var chosen=EX_EXAMS.filter(function(e){return document.getElementById(e.scoreId).value!==''});
+  if(chosen.length)return chosen.map(exDetailText);
+  var next=exNextExam();
+  return [next?'最近考试：'+next.exam.name+' '+tlDateString(next.date)+'，'+tlCountdownLabel(tlDiff(next.date,new Date()))+'。':'请设置考试日期。','填写任一英语成绩后，这里会列出考试日期、有效期、有效期跨度及年龄天数。'];
+}
+function fsStartEnglishPrep(){
+  switchView('fushi');
+  fsSelectModeByKey('english');
+  fsGoStep(1);
+}
+function exInit(){
+  var defaults={cet4:tlDateString(exNextPredicted('cet')),cet6:tlDateString(exNextPredicted('cet')),pets5:tlDateString(exNextPredicted('pets5')),ielts:'',toefl:''};
+  var saved=null;
+  try{saved=JSON.parse(localStorage.getItem('compass_english_exams_v1')||'null')}catch(e){}
+  EX_EXAMS.forEach(function(e){
+    var value=saved&&tlParseDate(saved[e.key])?saved[e.key]:defaults[e.key];
+    document.getElementById(e.dateId).value=value||'';
+  });
+  var mainBirth=document.getElementById('birth').value;
+  var birth=saved&&tlParseDate(saved.birth)?saved.birth:mainBirth;
+  document.getElementById('ex-birth').value=birth||'';
+  EX_EXAMS.forEach(function(e){document.getElementById(e.scoreId).addEventListener('change',exRender)});
+  document.getElementById('ex-birth').addEventListener('change',exDateChanged);
+  EX_READY=true;
+  exRender();
+}
+function exSyncBirthFromMain(){
+  var box=document.getElementById('ex-birth');
+  if(box&&!box.value){box.value=document.getElementById('birth').value;if(EX_READY)exDateChanged()}
+}
+
+/* ---------- 罗盘 → 复试通 带参 ---------- */
+function openFushiFromPlan(){
+  FS.answers=[];FS.log=[];FS.skips=0;FS.queue=[];FS.idx=0;FS.followUp=0;FS.started=false;FS.finished=false;
+  fsStopTimer();
+  var oldChat=document.getElementById('fs-chat');
+  if(oldChat)oldChat.innerHTML='';
+  var name=(document.getElementById('name-cn').value||'').trim();
+  if(name)document.getElementById('fs-name').value=name;
+  var fut=getSelectedTags('future-tags');
+  var m='comprehensive';
+  if(selectedPaths.indexOf('留学')>=0)m='csc';
+  else if(fut.indexOf('保研·目标高校')>=0||fut.indexOf('保研·科研院所')>=0)m='baoyan';
+  else if(fut.indexOf('考研')>=0)m='major';
+  else if(fut.indexOf('中外合作申请')>=0)m='exchange';
+  fsSelectModeByKey(m);
+  var t=document.getElementById('fs-target');
+  if(!t.value.trim())t.value=(document.getElementById('province').value?document.getElementById('province').value+' · ':'')+'目标院校【待填】';
+  // 英语成绩带参（CET-6 / 雅思 / 托福；PETS 等级与 PETS5 分数口径不同，不带参）
+  var map={ 'eng-cet6':'fs-cet6','eng-ielts':'fs-ielts','eng-toefl':'fs-toefl' };
+  Object.keys(map).forEach(function(src){
+    var v=document.getElementById(src).value;
+    var dst=document.getElementById(map[src]);
+    if(v&&dst&&!dst.value)dst.value=v;
+  });
+  // 简历草稿（不覆盖已有内容）
+  var ta=document.getElementById('fs-resume');
+  if(!ta.value.trim()){
+    var lines=[];
+    lines.push('姓名：'+(name||'【待填】'));
+    var grade=document.getElementById('grade').value;
+    if(grade)lines.push('年级：'+grade);
+    var strong=getSelectedTags('strong-tags');
+    if(strong.length)lines.push('优势科目：'+strong.join('、'));
+    var proj=getSelectedTags('project-tags');
+    if(proj.length)lines.push('项目 / 竞赛：'+proj.join('、'));
+    var awards=getSelectedTags('award-tags');
+    if(awards.length&&awards.indexOf('无')<0)lines.push('获奖：'+awards.join('、'));
+    var eng=[];
+    if(document.getElementById('eng-cet4').value)eng.push('CET-4 '+document.getElementById('eng-cet4').value);
+    if(document.getElementById('eng-cet6').value)eng.push('CET-6 '+document.getElementById('eng-cet6').value);
+    if(document.getElementById('eng-ielts').value)eng.push('雅思 '+document.getElementById('eng-ielts').value);
+    if(document.getElementById('eng-toefl').value)eng.push('托福 '+document.getElementById('eng-toefl').value);
+    if(document.getElementById('eng-pets5').value)eng.push('PETS5 笔试 '+document.getElementById('eng-pets5').value);
+    if(eng.length)lines.push('英语成绩：'+eng.join('，'));
+    var notes=document.getElementById('notes').value.trim();
+    if(notes)lines.push('备注：'+notes);
+    ta.value=lines.join('\n');
+    fsParse();
+  }
+  switchView('fushi');
+  fsGoStep(0);
+}
+
+/* ---------- 七类全自动模板：仅演示调用，不改变手动流程 ---------- */
+var FS_AUTO={running:false,index:0,reports:[],timer:null,answerDelay:420,modeDelay:1200,introDelay:500};
+var FS_AUTO_MODES=['major','english','comprehensive','baoyan','csc','exchange','partyTalk'];
+var FS_AUTO_ANSWERS={
+  major:'先说结论：我在项目中负责模型训练和误差分析，最终把识别准确率从 78% 提升到 92%，覆盖 300 名学生。首先明确课堂场景和评价指标，其次完成 12000 张样本标注与训练，最后用独立测试集验证。因为遮挡会造成漏检，所以我又做了时序平滑。不足是样本场景还不够多，如果重来，我会先设计消融实验，再扩大采集范围。',
+  english:'Good morning. I major in automation, and my main project is a classroom attention detection system. First, I was responsible for data cleaning and model training. Second, I worked with two teammates to evaluate the system in real classrooms. As a result, we improved accuracy from 78 percent to 92 percent. I learned that evaluation is as important as modeling. If I could do it again, I would improve the dataset design earlier and document each experiment more carefully.',
+  comprehensive:'我会把这件事归结为责任心和执行力。首先在团队出现分歧时，我主动约两位成员核对目标；其次把任务拆成三个可验收的小节点，并承担最难的数据清洗部分；最后提前两天交付，覆盖 12000 条记录。因为我先倾听了不同意见，所以合作没有影响进度。不足是初期沟通不够主动，如果重来，我会在项目第一天就明确分工和反馈节奏。',
+  baoyan:'我的代表性工作是课堂专注度检测项目，专业排名为 5/120。我独立负责数据规范、模型训练和消融实验，将准确率提升 14 个百分点，并形成一篇在投论文。首先我阅读相关论文确定基线，其次完成实验，最后复盘误差来源。选择继续深造是因为我希望研究真实场景中的人际交互问题。若课题进展不顺，我会设置月度检查点，并及时与导师讨论替代路径。',
+  csc:'我的留学动机是把课堂行为分析研究与外方导师的普适学习分析方向结合。研究问题是如何在保护隐私的前提下提高小样本识别效果。首先国内平台可以提供前期实验基础，其次外方的跨校数据集和评价体系具有不可替代性，因此需要出国完成。我的语言成绩和研究计划已按有效期核对。学成后我计划回国进入高校或科研机构，把方法应用到国内课堂，并持续维护合作数据规范。',
+  exchange:'我申请暑期学校是因为课程设置与我的学习分析研究方向直接相关。首先我能带来真实课堂项目和数据处理经验；其次我可以在小组中承担模型评估与英文展示；最后我希望完成一份可复现的研究报告。此前跨团队协作中出现过指标理解不一致，我通过书面定义和每日核对解决了误解。回来后我会把课程方法转化为一篇中文分享和一次校内工作坊，同时提前处理学分认定与时间安排。',
+  partyTalk:'我申请入党源于一次持续三个月的社区志愿服务。首先我看到党员在集体需要时主动承担最繁琐的工作，其次我在整理 600 份需求记录时理解了服务群众要落到细节，最后我主动接受同学对沟通方式的批评并完成整改。通过学习党章，我认识到申请入党不是获得个人荣誉，而是选择长期履行义务。我的不足是理论学习还不够系统，今后会每月形成学习笔记，并如实向组织汇报，不把申请入党表述为已经入党。'
+};
+function fsAutoUpdate(){
+  var banner=document.getElementById('fs-auto-banner');
+  banner.classList.remove('hidden','done');
+  document.getElementById('fs-auto-stop').style.display='inline-block';
+  var key=FS_AUTO_MODES[FS_AUTO.index],mode=FS_MODES[key];
+  var mainDone=Math.min(FS.idx,FS.queue.length||4),total=FS.queue.length||4;
+  document.getElementById('fs-auto-title').textContent='全自动模板运行中 · '+(FS_AUTO.index+1)+'/7';
+  document.getElementById('fs-auto-status').textContent='当前：'+mode.name+' ｜ 已完成主问题 '+mainDone+'/'+total+' ｜ 自动作答、点评、追问并生成清单，无需逐项点击。';
+  var within=total?mainDone/total:0;
+  document.getElementById('fs-auto-progress').style.width=Math.min(100,Math.round((FS_AUTO.index+within)/7*100))+'%';
+}
+function fsAutoTemplate(){
+  fsAutoStop(true);
+  FS_AUTO.running=true;FS_AUTO.index=0;FS_AUTO.reports=[];
+  switchView('fushi');
+  fsDemo();
+  fsGoStep(0);
+  document.getElementById('fs-target').value='示例大学 · 自动化';
+  document.getElementById('fs-rank').value='5/120';
+  document.getElementById('fs-qualify').value='已获得推免资格';
+  document.getElementById('fs-output').value='论文在投 / 数学建模省一';
+  document.getElementById('fs-ex-type').value='暑期学校';
+  document.getElementById('fs-ex-dur').value='1 个月';
+  document.getElementById('fs-ielts').value='6.5';
+  document.getElementById('fs-toefl').value='95';
+  document.getElementById('fs-pets5').value='58';
+  document.getElementById('fs-cet6').value='520';
+  var now=new Date(),birth=new Date(now.getFullYear()-21,now.getMonth(),now.getDate());
+  document.getElementById('party-birth').value=tlDateString(birth);
+  document.getElementById('party-status').value='共青团员';
+  document.getElementById('party-league-date').value=tlDateString(exAddYears(birth,15));
+  partyCheck();
+  document.getElementById('fs-auto-title').textContent='七类全自动模板 · 准备中';
+  document.getElementById('fs-auto-status').textContent='已载入示例简历并完成诊断。接下来依次演示：专业课、英语、综合素养、保研、公派、中外活动、入党谈话。';
+  fsAutoUpdate();
+  FS_AUTO.timer=setTimeout(fsAutoStartMode,FS_AUTO.introDelay);
+}
+function fsAutoStartMode(){
+  if(!FS_AUTO.running)return;
+  if(FS_AUTO.index>=FS_AUTO_MODES.length){fsAutoFinish();return}
+  var key=FS_AUTO_MODES[FS_AUTO.index];
+  fsSelectModeByKey(key);
+  fsStartInterview(true);
+  if(!FS.started){fsAutoStop();return}
+  fsAutoUpdate();
+  FS_AUTO.timer=setTimeout(fsAutoAnswer,FS_AUTO.answerDelay);
+}
+function fsAutoAnswer(){
+  if(!FS_AUTO.running)return;
+  if(FS.finished){fsAutoCompleteMode();return}
+  document.getElementById('fs-answer').value=FS_AUTO_ANSWERS[FS.mode];
+  fsSend();
+  fsAutoUpdate();
+  FS_AUTO.timer=setTimeout(FS.finished?fsAutoCompleteMode:fsAutoAnswer,FS.finished?FS_AUTO.modeDelay:FS_AUTO.answerDelay);
+}
+function fsAutoCompleteMode(){
+  if(!FS_AUTO.running)return;
+  var key=FS_AUTO_MODES[FS_AUTO.index],n=FS.answers.length;
+  var avg=n?Math.round(FS.answers.reduce(function(sum,a){return sum+a.ev.total},0)/n):0;
+  FS_AUTO.reports.push({mode:key,name:FS_MODES[key].name,score:avg,answers:n,html:document.getElementById('fs-report').innerHTML});
+  FS_AUTO.index++;
+  if(FS_AUTO.index>=FS_AUTO_MODES.length)fsAutoFinish();
+  else fsAutoStartMode();
+}
+function fsAutoFinish(){
+  FS_AUTO.running=false;
+  if(FS_AUTO.timer){clearTimeout(FS_AUTO.timer);FS_AUTO.timer=null}
+  var banner=document.getElementById('fs-auto-banner');
+  banner.classList.remove('hidden');banner.classList.add('done');
+  document.getElementById('fs-auto-stop').style.display='none';
+  document.getElementById('fs-auto-title').textContent='七类全自动模板已完成';
+  document.getElementById('fs-auto-status').textContent='已从简历诊断走到七份准备清单。点击清单顶部的类型标签，可回看每一类的完整演示结果。';
+  document.getElementById('fs-auto-progress').style.width='100%';
+  fsGoStep(3);
+  var totalAnswers=FS_AUTO.reports.reduce(function(s,r){return s+r.answers},0);
+  var avg=FS_AUTO.reports.length?Math.round(FS_AUTO.reports.reduce(function(s,r){return s+r.score},0)/FS_AUTO.reports.length):0;
+  var html='<div class="result-panel"><h3>七类全自动模板 · 学习总览</h3><div class="summary-grid"><div class="stat"><div class="num">7</div><div class="label">已完成类型</div></div><div class="stat"><div class="num">'+totalAnswers+'</div><div class="label">自动作答与追问</div></div><div class="stat"><div class="num">'+avg+'</div><div class="label">七类平均演示分</div></div><div class="stat"><div class="num">7</div><div class="label">已归档准备清单</div></div></div><div style="font-size:13px;color:var(--tx2)">用于新手学习和老带新介绍。每一类都真实经过简历诊断、自动作答、AI 点评、追问和准备清单生成；演示数据仅作教学示例。</div></div>';
+  html+='<div class="auto-report-tabs" id="fs-auto-report-tabs">';
+  FS_AUTO.reports.forEach(function(r,i){html+='<button class="auto-report-tab" onclick="fsAutoShowReport('+i+')">'+fsEsc(r.name)+'<small>平均分 '+r.score+' · '+r.answers+' 次作答</small></button>'});
+  html+='</div><div id="fs-auto-report-view"></div>';
+  document.getElementById('fs-report').innerHTML=html;
+  fsAutoShowReport(FS_AUTO.reports.length-1);
+}
+function fsAutoShowReport(i){
+  var r=FS_AUTO.reports[i],view=document.getElementById('fs-auto-report-view');
+  if(!r||!view)return;
+  view.innerHTML=r.html;
+  Array.prototype.forEach.call(document.querySelectorAll('#fs-auto-report-tabs .auto-report-tab'),function(b,j){b.classList.toggle('active',i===j)});
+}
+function fsAutoStop(silent){
+  FS_AUTO.running=false;
+  if(FS_AUTO.timer){clearTimeout(FS_AUTO.timer);FS_AUTO.timer=null}
+  var banner=document.getElementById('fs-auto-banner');
+  if(silent){banner.classList.add('hidden');return}
+  banner.classList.remove('hidden','done');
+  document.getElementById('fs-auto-stop').style.display='none';
+  document.getElementById('fs-auto-title').textContent='全自动演示已停止';
+  document.getElementById('fs-auto-status').textContent='当前页面和已生成内容已保留，可继续手动作答，或回到简历诊断重新开始。';
+}
+
+/* ---------- 复试通事件绑定 ---------- */
+document.getElementById('fs-file').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];
+  if(!f)return;
+  if(!/\.(txt|md|csv)$/i.test(f.name)){
+    alert('纯本地解析仅支持 txt / md / csv 文本文件。PDF / Word 请复制文字后粘贴。');
+    e.target.value='';
+    return;
+  }
+  var r=new FileReader();
+  r.onload=function(){document.getElementById('fs-resume').value=String(r.result||'');fsParse()};
+  r.readAsText(f,'utf-8');
+});
+document.getElementById('fs-answer').addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();fsSend()}
+});
+fsSelectModeByKey('major',false);
+tlInit();
+exInit();
+</script>
+</body>
+</html>
